@@ -40,7 +40,13 @@ Prefer `rejected` or `best-effort` unless a user relies on the case. For example
 
 Label manual-only features `best-effort` up front: diagnostics, repair commands, and operator helpers a person runs by hand. Name the few cases each must handle; reviewers treat the rest as `best-effort`. Absolute wording in a criterion ("exact", "changes nothing", "every", "always") asks for an exhaustive implementation and an exhaustive review; use it only when that is the intent.
 
-Checklist items are the unit of completion. A task names its work unit: either a heading (done when every checklist item under it is met) or a single checklist item (done when it and any items nested under it are met). Each work unit ships as one PR, so size it to about 1,000 changed lines; split a phase that would exceed that. Write each item in this form so a reviewer knows how to check it:
+Checklist items are the unit of completion. A task names its work unit: either a heading (done when every checklist item under it is met) or a single checklist item (done when it and any items nested under it are met). Each work unit ships as one PR, so size it to about 1,000 changed lines, tests included; state the estimate as production and test lines so a test-heavy unit is not split for its tests. Split a phase that would exceed that:
+
+- Put refactors (renames, moves, extracted interfaces) in their own unit, ahead of the behavior change that needs them.
+- Cut at a layer boundary (for example database, API, UI), lowest layer first, so each unit's items still verify on their own.
+- Under each work unit, write one line `Safe to merge alone: <reason>` (for example "additive column, nothing reads it yet" or "new flag defaults off"), so `main` stays releasable between PRs.
+
+Write each item in this form so a reviewer knows how to check it:
 
 ```markdown
 - [ ] <ID> <deliverable> — done when: <observable result> — verify: <type>: <how> — covers: <R-IDs, manifest cases>
