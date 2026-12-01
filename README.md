@@ -52,6 +52,13 @@ cd home/agents/.agents/skills/_shared/anthropics-skills && git pull
 
 For details on the architecture and available skills, see [AGENTS.md](AGENTS.md).
 
+### Package release age
+
+Bun and npm reject package releases newer than seven days. Bun reads this from
+`home/bun/.bunfig.toml`; npm gets the equivalent tracked setting from
+`home/shell/.coreenv` because npm's user config is redirected to the gitignored
+`~/.npmrc.secrets` for authentication.
+
 To install some of the basics (required by .bashrc), run:
 
 `install.sh`

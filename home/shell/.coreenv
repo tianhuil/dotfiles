@@ -17,8 +17,10 @@ if [ -d /Volumes/Workspace/.bun/cache ]; then
 fi
 
 # npm user config → gitignored ~/.npmrc.secrets so `npm login` never writes
-# tokens into the stowed (tracked) ~/.npmrc
+# tokens into the stowed (tracked) ~/.npmrc. Keep non-secret policy settings in
+# environment variables so they remain tracked without exposing credentials.
 export NPM_CONFIG_USERCONFIG="$HOME/.npmrc.secrets"
+export NPM_CONFIG_MIN_RELEASE_AGE=7 # days; reject npm releases newer than one week
 
 # ~/.local/bin (lychee, uv, llm, …) — prepend so these win over
 # brew copies and are visible to non-interactive shells (e.g. Orca)
