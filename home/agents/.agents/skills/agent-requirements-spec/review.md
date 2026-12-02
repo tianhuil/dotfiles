@@ -2,7 +2,7 @@
 
 You are the coding agent about to build this Spec. Find the material defects: places where you would build the wrong thing, get stuck, or ship a bug the checks miss. You report Findings; the Spec's author fixes them.
 
-A **Finding** is one material defect with its proof: the quoted Spec line, the file:line or concrete scenario that breaks it, and the smallest fix. A defect is **material** when a competent builder, following the Spec in good faith, would get it wrong, and getting it wrong costs a redo, lost data, or a shipped bug.
+A **Finding** is one material defect with its proof: the quoted Spec line, the file:line or concrete scenario that breaks it, and the smallest fix. A defect is **material** when a competent builder, following the Spec in good faith, would get it wrong, and getting it wrong costs a redo, lost data, or a shipped bug. A Spec that makes the builder write code or tests the Objective does not need is also material.
 
 ## Rules
 
@@ -29,6 +29,7 @@ A **Finding** is one material defect with its proof: the quoted Spec line, the f
 | **Ambiguity** | Two competent agents would build different public interfaces or stored data, for example because the Spec relies on a function, type, or file that neither exists in the code nor is defined in the Spec. |
 | **Conflicts** | The Spec contradicts another Spec, ADR, Guardrail, or existing behavior without saying it changes it. |
 | **Uncovered failures** | A likely input or failure (bad input, partial write, retry, duplicate or concurrent run) would lose data, corrupt state, or leave the user stuck with no message saying what to do next, and no `edge-` item handles it. Everything else falls to fail-fast. |
+| **Over-handling** | 80/20 the edge cases, preferring simple over exhaustive: an `edge-` item, or a check, costs real code or test setup (a special fixture, a huge file, exact-output tests) for a case that cannot happen as designed, that fail-fast already handles safely, that follows from a `core-` item, or that another check already covers. Keep cheap guards against silent harm. The fix cuts the case to fail-fast and names it in one "Not handled, on purpose" line so the builder does not add it back. |
 | **Security** | The change crosses an auth boundary or handles secrets or user data, and no Guardrail covers it. |
 | **Checks that can't fail** | A `done-` item's setup cannot reach the state it claims to test (such as a single in-memory instance testing behavior across restarts), it claims an ID in `covers:` that its check does not exercise, or its test would still pass with the behavior removed for a behavior whose silent failure would matter. |
 
