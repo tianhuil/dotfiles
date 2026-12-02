@@ -14,24 +14,9 @@ A **Finding** is one material defect with its proof: the quoted Spec line, the f
 ## Steps
 
 1. **Read** the Spec, its Codebase Anchors, and any Spec or ADR it builds on. Done when you have opened each one.
-2. **Attack** the Spec with each attack under [Attacks](#attacks), spending your effort where a mistake would cost the most. Done when you have tried each attack.
+2. **Attack** the Spec by hunting for each criterion's **Don't** column in [`spec-criteria.md`](spec-criteria.md), spending your effort where a mistake would cost the most. Done when you have tried each criterion.
 3. **Refute** each candidate Finding when a cheap check can settle it: open the file, grep, or run an existing command that finishes in seconds. Drop the candidate if the check disproves it. When no cheap check exists, keep the candidate without debating it. Done when every candidate is checked, dropped, or has no cheap check.
 4. **Report** the surviving Findings in the format under [Report](#report). Done when every Finding carries its proof.
-
-## Attacks
-
-| Attack | It is a Finding when |
-|---|---|
-| **Wrong goal** | The Objective would not solve the problem the Spec describes, the code already solves it, or the `core-` items, built as written, would not reach the Objective. |
-| **Simpler path** | Existing code, a library, or a Scope Cut (per [`decisions.md`](decisions.md)) would meet the Objective with much less code. Name it. |
-| **Load-bearing assumption** | The design depends on a claim, stated or not, about the code, a library, or where the code runs (working directory, installed dependencies, which process owns which state), and the claim is false or unchecked. Quote the source line that contradicts it, or name the cheapest check. |
-| **One-way doors** | A Major choice (per [`decisions.md`](decisions.md)) is left open, or an irreversible change has no migration or rollback for existing data, config, or users. |
-| **Ambiguity** | Two competent agents would build different public interfaces or stored data, for example because the Spec relies on a function, type, or file that neither exists in the code nor is defined in the Spec. |
-| **Conflicts** | The Spec contradicts another Spec, ADR, Guardrail, or existing behavior without saying it changes it. |
-| **Uncovered failures** | A likely input or failure (bad input, partial write, retry, duplicate or concurrent run) would lose data, corrupt state, or leave the user stuck with no message saying what to do next, and no `edge-` item handles it. Everything else falls to fail-fast. |
-| **Over-handling** | 80/20 the edge cases, preferring simple over exhaustive: an `edge-` item, or a check, costs real code or test setup (a special fixture, a huge file, exact-output tests) for a case that cannot happen as designed, that fail-fast already handles safely, that follows from a `core-` item, or that another check already covers. Keep cheap guards against silent harm. The fix cuts the case to fail-fast and names it in one "Not handled, on purpose" line so the builder does not add it back. |
-| **Security** | The change crosses an auth boundary or handles secrets or user data, and no Guardrail covers it. |
-| **Checks that can't fail** | A `done-` item's setup cannot reach the state it claims to test (such as a single in-memory instance testing behavior across restarts), it claims an ID in `covers:` that its check does not exercise, or its test would still pass with the behavior removed for a behavior whose silent failure would matter. |
 
 ## Not Findings
 
@@ -46,7 +31,7 @@ A **Finding** is one material defect with its proof: the quoted Spec line, the f
 ## Report
 
 ```markdown
-1. **<ID or section> — <attack>:** <what breaks, with the quoted Spec line and the file:line or scenario that proves it>. **Fix:** <smallest change>.
+1. **<ID or section> — <criterion>:** <what breaks, with the quoted Spec line and the file:line or scenario that proves it>. **Fix:** <smallest change>.
 ```
 
 Rank Findings in this order: builds the wrong thing, blocks the build, lets a bug past the checks. Report at most 10; past the 5th, include only Findings that build the wrong thing or block the build. Prefer fixes that reject or cut over fixes that add behavior. End with `No Findings.` when none survive.

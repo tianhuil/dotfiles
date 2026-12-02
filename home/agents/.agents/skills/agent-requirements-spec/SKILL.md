@@ -21,7 +21,7 @@ Every Core Behavior, Edge Case, and Definition of Done item carries a slug ID: `
    - Delete background, motivation beyond the Objective, and anything the agent would do by default.
    - No line leaves a design choice open (`either … or`, `optionally`, `TBD`); an open choice marks a skipped Decide.
 
-    Done when every line passes its test, every Codebase Anchor path exists, every `core-` and `edge-` ID appears in at least one `covers:`, and `done-tests-can-fail` covers the behaviors whose tests could pass vacuously.
+    Done when every line passes its test, the Spec meets every criterion's **Do** column in [`spec-criteria.md`](spec-criteria.md), every Codebase Anchor path exists, every `core-` and `edge-` ID appears in at least one `covers:`, and `done-tests-can-fail` covers the behaviors whose tests could pass vacuously.
 5. **Save** to the path the user named, else `notes/spec/<kebab-case-feature>.md`.
 6. **Review.** Give a fresh subagent only the Spec path and [`review.md`](review.md), with no context from this session, so it cannot fill gaps with what you meant. It returns at most 10 Findings, each with proof, or `No Findings.` Handle each Finding in this order:
    1. If it raises a Major choice or Scope Cut, even indirectly, ask the user per [`decisions.md`](decisions.md). A `Wrong goal`, `Simpler path`, or `One-way doors` Finding usually does.
