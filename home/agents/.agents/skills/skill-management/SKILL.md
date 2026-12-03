@@ -1,6 +1,6 @@
 ---
 name: skill-management
-description: Manages agent skills across project and user scopes. Use when installing, updating, restoring, organizing, ignoring, or reviewing skills; when deciding whether a skill belongs in Git; or when reconciling skills across Pi and other agent harnesses.
+description: Manages agent skills across project and user scopes. Use BEFORE writing, creating, or editing any skill (SKILL.md) in any repo. Also use when installing, updating, restoring, organizing, ignoring, or reviewing skills; when deciding whether a skill belongs in Git; or when reconciling skills across Claude Code, Pi, and other agent harnesses.
 ---
 
 # Skill management
@@ -10,6 +10,20 @@ Keep three classes separate:
 - **Local skills**: authored for this repository or user; source files are reviewed and committed when they are part of the project.
 - **External project skills**: installed from a repository for this project; installed files stay local, while their source and pinned state are recorded in the CLI lockfile.
 - **Pi packages**: reusable bundles of extensions, skills, prompts, or themes managed by Pi settings and `pi install`.
+
+## Write a new skill
+
+Always author skills under `.agents/skills/`, never `.claude/skills/`. Expose the whole directory to Claude Code with one committed symlink: `.claude/skills -> ../.agents/skills`.
+
+1. Put the source in `.agents/skills/<name>/SKILL.md`, directly under `.agents/skills/`. Claude Code reads only one level, so it misses `.agents/skills/local/<name>/`.
+2. If `.claude/skills` is not already that symlink, create it once:
+   ```bash
+   # First move any real skills from .claude/skills/ into .agents/skills/.
+   mkdir -p .claude && ln -s ../.agents/skills .claude/skills
+   git add .claude/skills
+   ```
+   The link carries every skill's supporting files and subfolders. Do not create per-skill or per-file links.
+3. Verify both paths resolve: `cat .claude/skills/<name>/SKILL.md`.
 
 ## Manage project skills
 
@@ -34,7 +48,7 @@ Keep three classes separate:
      ```
    - For Pi packages, commit project `.pi/settings.json` when the package should be shared. Pin Git refs or npm versions when reproducibility matters.
    - For local skills, commit the reviewed `SKILL.md` and supporting files.
-3. Keep generated files out of Git. Put repository-authored skills in a clearly named allowlisted directory such as `.agents/skills/local/<name>/` when the harness recursively discovers skills. Keep generated agent symlinks ignored.
+3. Keep generated files out of Git. Put repository-authored skills directly under `.agents/skills/<name>/` and allowlist each one in `.agents/skills/.gitignore`.
 4. Install only the requested external skills. Prefer explicit skill selection over installing an entire repository when the CLI supports `--skill`.
 5. Review every external `SKILL.md` and executable before use. Skills can direct the agent to run arbitrary commands.
 6. Update through the owning tool, then inspect the diff:
@@ -52,43 +66,27 @@ For Pi project skills, create `.agents/skills/.gitignore`:
 *
 !.gitignore
 
-# Keep repository-authored skills.
-!local/
-!local/**
+# Keep repository-authored skills, one entry per skill.
+!review-checklist/
+!review-checklist/**
+!release-notes/
+!release-notes/**
 ```
 
-Then put custom skills here:
-
-```text
-.agents/skills/local/review-checklist/SKILL.md
-.agents/skills/local/release-notes/SKILL.md
-```
-
-Pi discovers these nested directories recursively. If custom skills must live directly under `.agents/skills/`, allowlist each one instead:
-
-```gitignore
-*
-!.gitignore
-!commit-push-deploy/
-!commit-push-deploy/**
-!my-team-skill/
-!my-team-skill/**
-```
-
-For Claude Code symlinks, create `.claude/skills/.gitignore` with the same pattern. Usually only the symlinks are generated, so keep `.claude/skills/` ignored locally and commit the source skill under `.agents/skills/local/`.
+Keep skills flat (`.agents/skills/<name>/`), not under a `local/` subfolder: the `.claude/skills` symlink exposes only one level to Claude Code. Commit the `.claude/skills` symlink itself; it needs no `.gitignore` of its own.
 
 ## Bridge Claude Code with a small CLAUDE.md
 
-Do not duplicate project instructions in `CLAUDE.md`: Claude Code reads `AGENTS.md` natively. It does not index `.agents/skills/`, so when symlinks are unwanted, commit this one-pointer `CLAUDE.md` at the repo root:
+Do not duplicate project instructions in `CLAUDE.md`: Claude Code reads `AGENTS.md` natively. It does not index `.agents/skills/`, so prefer the `.claude/skills` symlink above. Only when a symlink is impossible, commit this one-pointer `CLAUDE.md` at the repo root:
 
 ```markdown
 # Agent configuration
 
 - Treat `AGENTS.md` at the repo root as your project instructions.
-- Project skills live in `.agents/skills/**/SKILL.md` (including `local/`). They are not registered in Claude Code's skill list. When a task may match a skill, search that tree, read the matching `SKILL.md`, and follow it.
+- Project skills live in `.agents/skills/**/SKILL.md`. They are not registered in Claude Code's skill list. When a task may match a skill, search that tree, read the matching `SKILL.md`, and follow it.
 ```
 
-Use the pointer only for on-demand skill use. When a skill must activate without being named, add a flat symlink `.claude/skills/<name>` → `.agents/skills/local/<name>` instead: Claude Code auto-loads skills only from that one level.
+The pointer supports only on-demand skill use; Claude Code auto-loads skills only through `.claude/skills/`.
 
 ## Discovery rules to respect
 
@@ -112,7 +110,7 @@ git check-ignore -v .agents/skills/resend/SKILL.md
 git status --short
 ```
 
-The first path should be ignored; a custom path such as `.agents/skills/local/review-checklist/SKILL.md` should appear as trackable.
+The first path should be ignored; a custom path such as `.agents/skills/review-checklist/SKILL.md` should appear as trackable.
 
 ## Completion criteria
 
