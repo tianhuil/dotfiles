@@ -6,7 +6,7 @@ description: Write an agent requirements spec, a minimal Occam's Razor requireme
 
 An **Agent Requirements Spec** (**Spec** for short) is an Occam's Razor requirements doc: the fewest words that let a coding agent build the change without asking questions or sprawling. Every line is an instruction the agent can act on or a check it can run. Fill [`template.md`](template.md) exactly; [`example.md`](example.md) shows a finished one.
 
-Every Core Behavior, Edge Case, and Definition of Done item carries a slug ID: `core-<slug>`, `edge-<slug>`, `done-<slug>`, each a few memorable kebab-case words, unique in the Spec. Each `done-` item's `covers:` lists the `core-` and `edge-` IDs it tests.
+Every Core Behavior, Edge Case, and Task carries a slug ID: `core-<slug>`, `edge-<slug>`, `task-<slug>`, each a few memorable kebab-case words, unique in the Spec. A **Task** is one independent PR; its `implements:` lists the `core-` and `edge-` IDs it builds and its `verify:` names the command that proves them.
 
 **Use Main Branch**: for spec changes only, please edit spec docs directly on the main branch.  Push committed changes directly onto main without creating a new branch or git work tree.  Spec changes are unlikely to conflict as they are single threaded edited by a human. This does not apply to other edits (e.g. code).
 
@@ -19,11 +19,11 @@ Every Core Behavior, Edge Case, and Definition of Done item carries a slug ID: `
    - Each `core-` item names an input, a state change, and an output.
    - Each `edge-` item is one the user wants covered, labelled `handled` or `rejected`; everything else falls to fail-fast.
    - Each Guardrail names a concrete path, file, or action.
-   - Each `done-` item is binary and names the command that proves it and its level.
+   - Each Task can merge alone, names the command that proves its IDs and its level, and lists in `after:` only Tasks it truly needs.
    - Delete background, motivation beyond the Objective, and anything the agent would do by default.
    - No line leaves a design choice open (`either … or`, `optionally`, `TBD`); an open choice marks a skipped Decide.
 
-    Done when every line passes its test, the Spec meets every criterion's **Do** column in [`spec-criteria.md`](spec-criteria.md), every Codebase Anchor path exists, every `core-` and `edge-` ID appears in at least one `covers:`, and `done-tests-can-fail` covers the behaviors whose tests could pass vacuously.
+    Done when every line passes its test, the Spec meets every criterion's **Do** column in [`spec-criteria.md`](spec-criteria.md), every Codebase Anchor path exists, and every `core-` and `edge-` ID appears in exactly one `implements:`.
 5. **Save** to the path the user named, else `notes/spec/<kebab-case-feature>.md`.
 6. **Review.** Give a fresh subagent only the Spec path and [`review.md`](review.md), with no context from this session, so it cannot fill gaps with what you meant. It returns at most 10 Findings, each with proof, or `No Findings.` Handle each Finding in this order:
    1. If it raises a Major choice or Scope Cut, even indirectly, ask the user per [`decisions.md`](decisions.md). A `Wrong goal`, `Simpler path`, or `One-way doors` Finding usually does.

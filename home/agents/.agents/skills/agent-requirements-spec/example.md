@@ -32,14 +32,13 @@ Anything not listed above: fail fast with a clear error.
 
 ## 3. Guardrails & Boundaries
 
-- Modify only `src/routes/billing.ts`, `src/schemas/`, and `tests/billing/`.
+- Modify only `src/routes/billing.ts`, `src/schemas/`, `tests/billing/`, and `tests/e2e/billing-export.spec.ts`.
 - Leave `invoiceService.ts` and the database schema unchanged.
 - Build CSV rows with a small local escape function; `package.json` stays unchanged.
 
-## 4. Definition of Done
+## 4. Tasks
 
-- [ ] **done-csv-builder:** The CSV builder emits the header, ordered rows, header-only output for no invoices, and RFC 4180 quoting — verify: cmd: `npm test -- tests/billing/csv.test.ts` (unit) — covers: core-csv-download, edge-empty-month, edge-quoted-fields
-- [ ] **done-route:** The route, called in-process, returns 200 with both headers for an admin, 400 for `month=2026-13`, and 403 for a non-admin — verify: cmd: `npm test -- tests/billing/invoices-csv.test.ts` (unit) — covers: core-csv-download, core-filename, edge-bad-month, edge-non-admin
-- [ ] **done-tests-can-fail:** With quoting removed, `done-csv-builder` fails; with `requireAdmin` removed, `done-route` fails — verify: cmd: run each test file once with that behavior removed — covers: edge-quoted-fields, edge-non-admin
-- [ ] **done-existing-tests:** All existing tests pass — verify: cmd: `npm test`
-- [ ] **done-typecheck:** `npm run typecheck` exits 0 — verify: cmd: `npm run typecheck`
+Every Task: `npm run typecheck` and `npm test` pass, and each new test fails with its behavior removed.
+
+- [ ] **task-csv-builder:** CSV builder — implements: core-csv-download, edge-empty-month, edge-quoted-fields — verify: `npm test -- tests/billing/csv.test.ts` (unit)
+- [ ] **task-route:** Admin route and validator — implements: core-filename, edge-bad-month, edge-non-admin — verify: `npm test -- tests/billing/invoices-csv.test.ts` (unit), `npm run test:e2e -- tests/e2e/billing-export.spec.ts` (wiring) — after: task-csv-builder

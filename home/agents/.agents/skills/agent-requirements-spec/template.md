@@ -28,10 +28,10 @@ Anything not listed above: fail fast with a clear error.
 
 - *Forbidden action or scope limit, naming a concrete path, file, or action.*
 
-## 4. Definition of Done
+## 4. Tasks
 
-*Pick each check's level (types, unit, component, wiring) with the `verification-strategy` skill. Every core- and edge- ID appears in at least one `covers:`.*
+*Each Task is one independent PR that leaves main green. Every core- and edge- ID appears in exactly one Task. A Task may list several verifies, comma-separated. Pick each verify level (types, unit, component, wiring) with the `verification-strategy` skill.*
 
-- [ ] **done-<slug>:** *<binary check> — verify: cmd: `<command>` (<level>) — covers: core-<slug>, edge-<slug>*
-- [ ] **done-tests-can-fail:** *New tests fail when the behavior they cover is removed — verify: cmd: `<test command>` run once with each covered behavior removed — covers: core-<slug>, edge-<slug>*
-- [ ] **done-typecheck:** *`npm run typecheck` exits 0 — verify: cmd: `npm run typecheck`*
+Every Task: `npm run typecheck` and `npm test` pass, and each new test fails with its behavior removed.
+
+- [ ] **task-<slug>:** *<what this PR builds>* — implements: core-<slug>, edge-<slug> — verify: `<command>` (<level>) — after: task-<slug>
