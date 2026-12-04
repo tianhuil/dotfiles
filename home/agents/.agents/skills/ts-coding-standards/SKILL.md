@@ -261,6 +261,25 @@ function sendEmail(to: string, subject: string, body: string): Promise<void> {
 }
 ```
 
+### One wrapper owns repeated logic; callers pass plain values
+
+When call sites repeat the same logic and differ only in data, write one wrapper that owns every repeated step and takes the differences as plain arguments; callers then map their data over it. A helper keyed by a union of caller names (`kind: "a" | "b"`) that reaches into outer state is the sign it sits at the wrong level.
+
+```ts
+// ✅ Correct — the wrapper owns every repeated step; the caller maps data over it
+const notify = ({ to, text }: { to: string; text: string }) =>
+  send({ to, body: withFooter(text), retries: 3 });
+
+await Promise.all(messages.map(notify));
+
+// ❌ Incorrect — helper keyed by a union of callers; each call site repeats the rest
+const body = (kind: "ops" | "billing") => withFooter(texts[kind]);
+await Promise.all([
+  send({ to: "#ops", body: body("ops"), retries: 3 }),
+  send({ to: "#billing", body: body("billing"), retries: 3 }),
+]);
+```
+
 ### Named exports; `const` arrow functions
 
 ```ts
