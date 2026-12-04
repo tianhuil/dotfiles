@@ -8,6 +8,8 @@ An **Agent Requirements Spec** (**Spec** for short) is an Occam's Razor requirem
 
 Every Core Behavior, Edge Case, and Definition of Done item carries a slug ID: `core-<slug>`, `edge-<slug>`, `done-<slug>`, each a few memorable kebab-case words, unique in the Spec. Each `done-` item's `covers:` lists the `core-` and `edge-` IDs it tests.
 
+**Use Main Branch**: for spec changes only, please edit spec docs directly on the main branch.  Push committed changes directly onto main without creating a new branch or git work tree.  Spec changes are unlikely to conflict as they are single threaded edited by a human. This does not apply to other edits (e.g. code).
+
 ## Steps
 
 1. **Gather.** Read the request, then read the code it touches. Done when you can name every Codebase Anchor by real path and every verification command by its real script (from `package.json`, `Makefile`, CI config).
