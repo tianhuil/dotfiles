@@ -238,6 +238,18 @@ Execute commands in the new worktree:
   work_dir: "."
 ```
 
+## Estimated Change
+
+| File | Estimated +/- LOC |
+|---|---:|
+| `src/cli.ts` | `+90 / -0` |
+| `src/worktree.ts` | `+140 / -0` |
+| `src/hooks.ts` | `+110 / -0` |
+| `src/config.ts` | `+80 / -0` |
+| `src/index.ts` | `+45 / -0` |
+| `tests/` | `+220 / -0` |
+| **Total** | **`+685 / -0`** |
+
 ## Tasks
 
 - [ ] Implement CLI with commander (`src/cli.ts`)
