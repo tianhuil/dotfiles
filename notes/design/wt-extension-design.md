@@ -112,16 +112,6 @@ Names, flags, and `BuildWorktreeState` are frozen. `STATE_TYPE` stays `"wt-build
 (intentionally **not** renamed to `"wt"`) so in-flight sessions still recover via
 `/wt-continue`.
 
-## Estimated Change
-
-| File | Estimated +/- LOC |
-|---|---:|
-| `home/omp/.omp/agent/extensions/wt/` | `+1,250 / -1,269` |
-| `home/omp/.omp/agent/extensions/wt-build/` | `+0 / -1,049` |
-| `home/omp/.omp/agent/extensions/wt-clean/` | `+0 / -220` |
-| `home/omp/.omp/bunfig.toml` | `+2 / -2` |
-| **Total** | **`+1,252 / -2,540`** |
-
 ## Implementation Plan — phased, each LOCKED before the next
 
 "Locked" = `bun test` + `bun typecheck` green for that phase before the next

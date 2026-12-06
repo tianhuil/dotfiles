@@ -54,16 +54,6 @@ interface DesignDocument {
 - `notes/design/` - Output directory for design documents
 - Filename format: `[feature-name]-design.md`
 
-## Estimated Change
-
-| File | Estimated +/- LOC |
-|---|---:|
-| `home/opencode/.config/opencode/commands/design.md` | `+70 / -0` |
-| `home/opencode/.config/opencode/templates/design.md` | `+90 / -0` |
-| `home/opencode/.config/opencode/commands/research.md` | `+12 / -0` |
-| `notes/design/index.md` | `+20 / -0` |
-| **Total** | **`+192 / -0`** |
-
 ## Implementation Plan
 
 ### Phase 1: Command Definition
