@@ -28,7 +28,14 @@ Anything not listed above: fail fast with a clear error.
 
 - *Forbidden action or scope limit, naming a concrete path, file, or action.*
 
-## 4. Tasks
+## 4. Estimated Change
+
+| File | Estimated +/- LOC |
+|---|---:|
+| `<path>` | `+<added> / -<removed>` |
+| **Total** | **`+<total added> / -<total removed>`** |
+
+## 5. Tasks
 
 *Each Task is one independent PR that leaves main green. Every core- and edge- ID appears in exactly one Task. A Task may list several verifies, comma-separated. Pick each verify level (types, unit, component, wiring) with the `verification-strategy` skill.*
 

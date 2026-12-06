@@ -36,7 +36,18 @@ Anything not listed above: fail fast with a clear error.
 - Leave `invoiceService.ts` and the database schema unchanged.
 - Build CSV rows with a small local escape function; `package.json` stays unchanged.
 
-## 4. Tasks
+## 4. Estimated Change
+
+| File | Estimated +/- LOC |
+|---|---:|
+| `src/routes/billing.ts` | `+32 / -0` |
+| `src/schemas/invoice.ts` | `+8 / -0` |
+| `tests/billing/csv.test.ts` | `+45 / -0` |
+| `tests/billing/invoices-csv.test.ts` | `+38 / -0` |
+| `tests/e2e/billing-export.spec.ts` | `+24 / -0` |
+| **Total** | **`+147 / -0`** |
+
+## 5. Tasks
 
 Every Task: `npm run typecheck` and `npm test` pass, and each new test fails with its behavior removed.
 
