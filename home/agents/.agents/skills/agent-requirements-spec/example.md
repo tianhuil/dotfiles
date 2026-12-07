@@ -49,7 +49,9 @@ Anything not listed above: fail fast with a clear error.
 
 ## 5. Tasks
 
+**Order:** task-csv-builder → task-route.
+
 Every Task: `npm run typecheck` and `npm test` pass, and each new test fails with its behavior removed.
 
-- [ ] **task-csv-builder:** CSV builder — implements: core-csv-download, edge-empty-month, edge-quoted-fields — verify: `npm test -- tests/billing/csv.test.ts` (unit)
-- [ ] **task-route:** Admin route and validator — implements: core-filename, edge-bad-month, edge-non-admin — verify: `npm test -- tests/billing/invoices-csv.test.ts` (unit), `npm run test:e2e -- tests/e2e/billing-export.spec.ts` (wiring) — after: task-csv-builder
+- [ ] **task-csv-builder:** CSV builder — implements: core-csv-download, edge-empty-month, edge-quoted-fields — touches: `src/routes/billing.ts`, `tests/billing/csv.test.ts` — verify: `npm test -- tests/billing/csv.test.ts` (unit) — live: n/a: no endpoint serves the CSV until task-route
+- [ ] **task-route:** Admin route and validator — implements: core-filename, edge-bad-month, edge-non-admin — touches: `src/routes/billing.ts`, `src/schemas/`, `tests/billing/invoices-csv.test.ts`, `tests/e2e/billing-export.spec.ts` — verify: `npm test -- tests/billing/invoices-csv.test.ts` (unit), `npm run test:e2e -- tests/e2e/billing-export.spec.ts` (wiring) — live: with `npm run dev` running, `curl -si -b admin.cookie 'localhost:3000/billing/invoices.csv?month=2026-11'` → 200, `text/csv`, the header row then one row per seeded November invoice — after: task-csv-builder

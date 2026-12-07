@@ -37,8 +37,10 @@ Anything not listed above: fail fast with a clear error.
 
 ## 5. Tasks
 
-*Each Task is one independent PR that leaves main green. Every core- and edge- ID appears in exactly one Task. A Task may list several verifies, comma-separated. Pick each verify level (types, unit, component, wiring) with the `verification-strategy` skill.*
+*Each Task is one independent PR that leaves main green. Every core- and edge- ID appears in exactly one Task. A Task may list several verifies, comma-separated. Pick each verify level (types, unit, component, wiring) with the `verification-strategy` skill. `live:` is a concrete scenario on the real surface and its pass condition, or `n/a: <reason>`.*
+
+**Order:** *Landing order and dependency graph, e.g. `task-a → task-b; task-c independent`.*
 
 Every Task: `npm run typecheck` and `npm test` pass, and each new test fails with its behavior removed.
 
-- [ ] **task-<slug>:** *<what this PR builds>* — implements: core-<slug>, edge-<slug> — verify: `<command>` (<level>) — after: task-<slug>
+- [ ] **task-<slug>:** *<what this PR builds>* — implements: core-<slug>, edge-<slug> — touches: `<path>`, `<path>` — verify: `<command>` (<level>) — live: `<command>` → *<pass condition>* — after: task-<slug>

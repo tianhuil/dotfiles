@@ -13,9 +13,10 @@ A **Scope Cut** is a small pull back in a requested feature that greatly simplif
 ## Steps
 
 1. **List** every open choice and every Scope Cut.
-2. **Ask** the user every Major choice and Scope Cut in one batch, at most 5 in total, in the format under [Template](#template) so they can reply `1a 2b`. In the same batch, ask for the Objective, Decision Heuristic, or important edge cases if the request doesn't give them.
-3. **Decide** every other choice yourself with the Decision Heuristic, without asking.
-4. **Record** each answer in the Spec as a `core-`, `edge-`, or Guardrail line. Write an accepted Scope Cut as the narrower behavior, plus a Guardrail forbidding the part cut.
+2. **Run** each choice a run can settle (how the code or a library behaves, whether an approach works, how fast it is): probe the current tree, or build a throwaway prototype outside the repo with the `prototype` skill, and decide from the output. Done when each such choice has the command and output that settled it.
+3. **Ask** the user every remaining Major choice and Scope Cut (product or preference calls no run can settle) in one batch, at most 5 in total, in the format under [Template](#template) so they can reply `1a 2b`. In the same batch, ask for the Objective, Decision Heuristic, or important edge cases if the request doesn't give them.
+4. **Decide** every other choice yourself with the Decision Heuristic, without asking.
+5. **Record** each answer in the Spec as a `core-`, `edge-`, or Guardrail line; a choice settled by a run cites its command and result on that line. Write an accepted Scope Cut as the narrower behavior, plus a Guardrail forbidding the part cut.
 
 ## Template
 
