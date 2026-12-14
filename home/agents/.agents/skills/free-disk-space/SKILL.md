@@ -67,6 +67,8 @@ our Linux server; on another machine, use the "find it" command instead.
     `prune-caches` skill does this, if installed).
   - `npm cache clean --force`; delete `~/.npm/_npx/*` that is not Fresh (_e.g._ 2.3G → 135M).
   - `uv cache prune`, `yarn cache clean` where installed.
+  - Browser-test caches: `~/.cache/selenium` (old chrome builds), `~/.cache/Cypress` (keep the version your projects pin). Re-downloaded on next run.
+  - Java caches: `~/.gradle` (wrapper keeps `~/.gradle/wrapper`; safe to delete the rest, e.g. `caches` and `daemon`), `~/.m2/repository` (re-downloaded by Maven on demand).
 
 - [ ] **6. Old tool versions.** Keep the current one plus the newest previous.
   - Playwright browsers: `~/.cache/ms-playwright/chromium-*`,
