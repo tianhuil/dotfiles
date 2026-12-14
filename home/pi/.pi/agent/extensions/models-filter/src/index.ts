@@ -104,7 +104,6 @@ interface ModelsDevProvider {
 // Used to discover model IDs not yet in models.dev.
 
 const PROVIDER_CATALOGS: Record<string, { url: string; api: string }> = {
-  opencode: { url: "https://opencode.ai/zen/v1", api: "openai-completions" },
   zai: { url: "https://api.z.ai/api/coding/paas/v4", api: "openai-completions" },
 };
 
@@ -141,32 +140,6 @@ const KNOWN_MODELS: Record<string, ModelMeta> = {
   "glm-5v-turbo": { name: "GLM-5V-Turbo", reasoning: true, input: ["text", "image"], contextWindow: 200000, maxTokens: 131072, compat: { supportsReasoningEffort: false, thinkingFormat: "zai", zaiToolStream: true } },
   "gpt-5.6-luna": { name: "GPT-5.6 Luna", reasoning: true, input: ["text", "image"], contextWindow: 272000, maxTokens: 128000 },
   "gpt-6.2-sol": { name: "GPT-6.2 Sol", reasoning: true, input: ["text", "image"], contextWindow: 272000, maxTokens: 128000 },
-
-  // ── opencode free tier ──
-  "big-pickle": { name: "Big Pickle", reasoning: true, input: ["text"], contextWindow: 200000, maxTokens: 32000 },
-  "deepseek-v4-flash-free": {
-    name: "DeepSeek V4 Flash Free", reasoning: true,
-    thinkingLevelMap: { minimal: null, low: null, medium: null, high: "high", max: "max" },
-    compat: { requiresReasoningContentOnAssistantMessages: true },
-    input: ["text"], contextWindow: 200000, maxTokens: 128000,
-  },
-  "laguna-s-2.1-free": {
-    name: "Laguna S 2.1 Free", reasoning: true,
-    thinkingLevelMap: { minimal: null, low: "low", medium: "medium", high: "high", xhigh: null, max: null },
-    input: ["text"], contextWindow: 256000, maxTokens: 32000,
-  },
-  "ling-3.0-flash-free": {
-    name: "Ling-3.0-flash Free", reasoning: true,
-    thinkingLevelMap: { minimal: null, low: "low", medium: "medium", high: "high", xhigh: null, max: null },
-    input: ["text"], contextWindow: 262144, maxTokens: 32768,
-  },
-  "mimo-v2.5-free": { name: "MiMo V2.5 Free", reasoning: true, input: ["text", "image"], contextWindow: 200000, maxTokens: 32000 },
-  "nemotron-3-ultra-free": { name: "Nemotron 3 Ultra Free", reasoning: true, input: ["text"], contextWindow: 1000000, maxTokens: 128000 },
-  "north-mini-code-free": {
-    name: "North Mini Code Free", reasoning: true,
-    thinkingLevelMap: { off: "none", minimal: null, low: null, medium: null, high: "high", xhigh: null, max: null },
-    input: ["text"], contextWindow: 256000, maxTokens: 64000,
-  },
 };
 
 const GENERIC_DEFAULTS: ModelMeta = {

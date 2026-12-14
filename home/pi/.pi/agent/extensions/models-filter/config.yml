@@ -5,7 +5,7 @@
 # kept; all others are removed from `pi --list-models` and the `/model` picker.
 #
 # Optional per-provider overrides (merged on top of pi's built-in defaults):
-#   - apiKey: override the auth key (e.g. "public" for opencode free tier)
+#   - apiKey: override the auth key
 #
 # The extension auto-discovers each provider's base URL from its known catalog.
 # Stored credentials from `~/.pi/agent/auth.json` (via `/login`) are used for
@@ -17,7 +17,3 @@ filters:
   - 'zai/glm-5\.3-flash'  # retain the Flash model
   - 'openai-codex/gpt-5\.6-luna'
   - 'openai-codex/gpt-6\.2-sol'
-
-providers:
-  opencode:
-    apiKey: public   # free tier — no OPENCODE_API_KEY env var needed

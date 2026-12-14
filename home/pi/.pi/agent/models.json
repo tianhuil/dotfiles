@@ -8,27 +8,10 @@
 // Binary-thinking models get off + one "on" level; effort-string models get each
 // distinct effort tier.
 //
-// Effort models:  deepseek-v4-flash-free (low/high/max)
 // Effort models:  glm-5.3-flash and glm-5.4 (low/high/max), gpt-6.2-sol/luna (none/low/medium/high/xhigh/max)
 
 {
   "providers": {
-    "opencode": {
-      "modelOverrides": {
-        // DeepSeek V4 Flash: reasoning_effort accepts low, high, max (medium/xhigh → high)
-        "deepseek-v4-flash-free": {
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": null,
-            "low": "low",
-            "medium": null,
-            "high": "high",
-            "xhigh": null,
-            "max": "max"
-          }
-        }
-      }
-    },
     "openai-codex": {
       "modelOverrides": {
         "gpt-6.2-sol": {
