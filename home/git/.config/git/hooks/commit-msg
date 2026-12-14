@@ -1,0 +1,13 @@
+#!/bin/sh
+# Strip AI attribution trailers from every commit message, in every repo.
+#
+# Why a git hook instead of Claude Code's `attribution` setting: Orca and
+# Claude rewrite ~/.claude/settings.json wholesale, which resurrects the
+# Co-Authored-By trailer within hours of setup_claude.sh running. This hook
+# is the durable backstop (installed via the `git` stow package; see
+# core.hooksPath in ../.gitconfig).
+tmp=$(mktemp)
+grep -v -e '^Co-Authored-By: Claude <noreply@anthropic\.com>' \
+        -e '^🤖 Generated with Claude Code' \
+        -e '^Generated with \[Claude Code\]' "$1" >"$tmp" || true
+mv "$tmp" "$1"
