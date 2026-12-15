@@ -44,6 +44,32 @@ for package in packages:
                 print(f"Removed stale link {target}")
 PY
 
+# Stow 2.4 never removes a link whose file has since left a package (there is
+# no stale-link handling), so every removed file or package leaves a dangling
+# symlink under $HOME. One such orphan, ~/.claude/settings.json.bak from the
+# retired `claude` package, made Orca refuse its hook backup on every start for
+# 11 weeks (2026-09-30 → 12-15); 50+ ~/.config/opencode/skills/* links outlived
+# the move to the central `agents` package. Sweep $HOME (less heavy non-Stow
+# subtrees) for dangling links into any dotfiles clone. A dangling link carries
+# no content, and the `stow --restow` below recreates any link whose file still
+# exists here. Must walk all of $HOME, not just current packages' directories:
+# a retired package's directory is no longer in that list. ~1s on macOS, ~4s on
+# the server.
+find "$HOME" -maxdepth 5 -mindepth 1 \
+  \( -name node_modules -o -name .git -o -name Library -o -name .Trash -o -name .cache \
+     -o -name versions -o -name extensions -o -name "Code - Insiders" -o -name orca -o -name Code \
+     -o -name pnpm -o -name mise -o -name uv -o -name fnm -o -name volta -o -name .rustup \
+     -o -name registry -o -name sessions -o -name file-history -o -name Cache -o -name .npm -o -name .bun \
+     -o -name go -o -name .npm-packages -o -name .vscode -o -name .cursor-server -o -name .antigravity \
+     -o -name .codeium -o -name .windsurf -o -name .docker -o -name .gradle -o -name .m2 -o -name .pyenv \
+     -o -name .asdf -o -name .vite-plus -o -name .parcel -o -name .turbo -o -name .next \) -prune \
+  -o -type l ! -exec test -e {} \; -print 2>/dev/null \
+| while IFS= read -r link; do
+  case "$(readlink "$link")" in
+    *dotfiles/*) rm "$link" && echo "Removed stale stow link $link" ;;
+  esac
+done
+
 stow --restow "${PKGS[@]}"
 
 # Link the shared ~/.agents skills/commands into each harness's own dirs
