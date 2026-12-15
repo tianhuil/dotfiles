@@ -12,7 +12,7 @@ The restructure is mechanical: the flat `home/` becomes per-package subdirs, eac
 |---|---|
 | `shell` | `.bashrc` `.bash_profile` `.zshrc` `.zshenv` `.zprofile` `.coreenv` `.corerc` `.inputrc` `.git-completion.sh` `.git-prompt.sh` `.config/shell/gcm_ai.sh` |
 | `git` | `.gitconfig` `.gitignore_global` |
-| `ssh` | `.ssh/{config,config.local,racknerd.pub}` |
+| `ssh` | `.ssh/{config,config.local}` |
 | `node` | `.npmrc` `.nvm/default-packages` |
 | `bun` | `.bunfig.toml` |
 | `tmux` | `.tmux.conf` |
