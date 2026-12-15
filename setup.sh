@@ -54,17 +54,19 @@ PY
 # no content, and the `stow --restow` below recreates any link whose file still
 # exists here. Must walk all of $HOME, not just current packages' directories:
 # a retired package's directory is no longer in that list. ~1s on macOS, ~4s on
-# the server.
-find "$HOME" -maxdepth 5 -mindepth 1 \
-  \( -name node_modules -o -name .git -o -name Library -o -name .Trash -o -name .cache \
+# the server. find's own exit status is ignored: unreadable directories (e.g.
+# TCC-protected paths on macOS) make it exit 1 after reporting every link.
+(
+  find "$HOME" -maxdepth 5 -mindepth 1 \
+  \( -name node_modules -o -name .git -o -name Library -o -name .Trash -o -name .cache -o -name Music \
      -o -name versions -o -name extensions -o -name "Code - Insiders" -o -name orca -o -name Code \
      -o -name pnpm -o -name mise -o -name uv -o -name fnm -o -name volta -o -name .rustup \
      -o -name registry -o -name sessions -o -name file-history -o -name Cache -o -name .npm -o -name .bun \
      -o -name go -o -name .npm-packages -o -name .vscode -o -name .cursor-server -o -name .antigravity \
      -o -name .codeium -o -name .windsurf -o -name .docker -o -name .gradle -o -name .m2 -o -name .pyenv \
      -o -name .asdf -o -name .vite-plus -o -name .parcel -o -name .turbo -o -name .next \) -prune \
-  -o -type l ! -exec test -e {} \; -print 2>/dev/null \
-| while IFS= read -r link; do
+  -o -type l ! -exec test -e {} \; -print 2>/dev/null || true
+) | while IFS= read -r link; do
   case "$(readlink "$link")" in
     *dotfiles/*) rm "$link" && echo "Removed stale stow link $link" ;;
   esac
