@@ -23,7 +23,9 @@ Never report a gap, bug, or missing piece without proposing a concrete fix along
 
 ## Git worktree isolation
 
-Keep primary checkout on its current branch. For a different branch, create a worktree and work there; never switch primary checkout. For worktree creation and Orca/Git fallback, use `git-orca-worktrees` skill; use `orca-cli` for advanced Orca operations.
+Default: keep the primary checkout on its current branch. For a different branch, create a worktree and work there; never switch the primary checkout. For worktree creation and Orca/Git fallback, use the `git-orca-worktrees` skill; use `orca-cli` for advanced Orca operations.
+
+Exception: changes touching only `*.md` files go directly on the `main` branch — no worktree.
 
 ## Subagent
 
