@@ -14,9 +14,8 @@ set -euo pipefail
 #      plannotator-* are CLI-managed too, by the plannotator CLI itself, and are left alone.
 #   2. Repo-versioned skills — owned by the `agents` stow package:
 #      home/agents/.agents/skills/<name> holds the real content and stow exposes it at
-#      ~/.agents/skills/<name>. Both pi and opencode read that dir natively (opencode
-#      discovers agent-format skills from ~/.agents/), so no copies or symlinks exist in
-#      the opencode package. This script's only job for class 2 is to clear CLI lock
+#      ~/.agents/skills/<name>. pi reads that dir natively, so no copies or symlinks exist
+#      elsewhere. This script's only job for class 2 is to clear CLI lock
 #      entries + installed copies before stow runs (setup.sh calls this script before
 #      stow), so `skills update` can never clobber the stowed repo versions.
 
@@ -24,7 +23,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AGENT="cline"                  # CLI alias whose global dir is ~/.agents/skills/
 DEST="$HOME/.agents/skills"
 # The `agents` stow package is the single source of repo-owned names: every entry here
-# is stowed to ~/.agents/skills/<name> and read by both pi and opencode.
+# is stowed to ~/.agents/skills/<name> and read by pi.
 AGENTS_SRC="$SCRIPT_DIR/home/agents/.agents/skills"
 
 # Remote skills to install/refresh on every setup.sh run. Format: "<repo>:<skill>".
@@ -76,8 +75,7 @@ done
 
 # 3. Repo-versioned skills (owned by the `agents` stow package): drop any stale CLI
 #    lock entry and installed copy so stow — which setup.sh runs AFTER this script — can
-#    own the name. Derived from the agents package (the single source of truth shared by
-#    pi and opencode), so new skills are covered automatically once they land under
+#    own the name. Derived from the agents package (the single source of truth read by pi), so new skills are covered automatically once they land under
 #    home/agents/.agents/skills/ with a SKILL.md.
 for s in "$AGENTS_SRC"/*/; do
   [ -f "$s/SKILL.md" ] || continue

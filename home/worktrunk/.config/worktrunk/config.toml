@@ -53,11 +53,6 @@ worktree-path = "{{ repo_path }}/.worktrunk/{{ branch | sanitize }}"
 # # [commit.generation]
 # # command = "codex exec -m gpt-5.1-codex-mini -c model_reasoning_effort='low' -c system_prompt='' --sandbox=read-only --json - | jq -sr '[.[] | select(.item.type? == \"agent_message\")] | last.item.text'"
 #
-# ### opencode
-#
-# # [commit.generation]
-# # command = "opencode run -m anthropic/claude-haiku-4.5 --variant fast"
-#
 # ### llm
 #
 # # [commit.generation]
@@ -98,19 +93,8 @@ worktree-path = "{{ repo_path }}/.worktrunk/{{ branch | sanitize }}"
 # Most flags are on by default. Set to false to change default behavior.
 ### Aliases
 
-[aliases]
-opencode = """
-LAYOUT=$(mktemp /tmp/wt-layout-{{ branch | sanitize }}.XXXXX.kdl) && \
-sed -e 's|__BRANCH__|{{ branch | sanitize }}|g' -e 's|__WORKTREE_PATH__|{{ worktree_path }}|g' \
-  ~/.config/worktrunk/layouts/worktree.kdl.template > "$LAYOUT" && \
-zellij action new-tab --layout "$LAYOUT" && rm "$LAYOUT"
-"""
-
 [post-remove]
 zellij = "zellij action go-to-tab-name '{{ branch | sanitize }}' && zellij action close-tab || true"
-
-[commit.generation]
-command = "opencode run -m zai-coding-plan/glm-4.7-flashx --variant fast"
 
 [merge]
 squash = true      # Squash commits into one (--no-squash to preserve history)

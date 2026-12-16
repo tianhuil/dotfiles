@@ -6,8 +6,7 @@ description: Managing ~/.agents/skills via the `skills` CLI, setup_skills.sh, an
 # Agent Skills via the `skills` CLI (`setup_skills.sh`)
 
 `setup.sh` runs `setup_skills.sh` **before** stow; together they manage
-`~/.agents/skills/` — the shared Agent Skills dir that pi reads directly, and that
-opencode also reads natively (agent-format skills from `~/.agents/`).
+`~/.agents/skills/` — the shared Agent Skills dir that pi reads directly.
 **Remote skills are declarative names, not vendored content**: the lock file
 `~/.agents/.skill-lock.json` maps each skill name → source repo + hash, and every
 `setup.sh` run refreshes lock-tracked skills to latest via `npx skills update`.
@@ -30,10 +29,10 @@ To add a new **remote** skill, append `"<owner>/<repo>:<skill>"` to `REMOTE_SKIL
 re-run `./setup.sh`. The CLI installs under the `cline` agent alias (its global dir
 is `~/.agents/skills/`; pi has no alias but reads that dir).
 
-To add a new **repo-versioned** skill (shared by pi, opencode, and Claude Code):
+To add a new **repo-versioned** skill (shared by pi and Claude Code):
 
-1. Add the dir under `home/agents/.agents/skills/<name>/SKILL.md` (see the
-   dotfiles-opencode-skills skill for the catalog and editing rules).
+1. Add the dir under `home/agents/.agents/skills/<name>/SKILL.md` (see
+   dotfiles-skills-management for editing rules).
 2. Re-run `./setup.sh` — stow exposes it at `~/.agents/skills/<name>`; the
    setup_skills.sh cleanup loop derives names from the repo (any dir with a SKILL.md),
    so nothing else needs editing. `setup_links.sh` then links it into

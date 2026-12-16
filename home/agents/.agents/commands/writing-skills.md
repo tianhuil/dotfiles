@@ -1,5 +1,5 @@
 ---
-description: Create opencode skills following best practices
+description: Create agent skills following best practices
 ---
 
 ## Skill Locations
@@ -22,7 +22,7 @@ Installed to `~/.agents/skills/<skill-name>/SKILL.md`
 name: skill-name
 description: Clear description of what the skill does and when to use it
 license: MIT
-compatibility: opencode
+compatibility: pi, claude-code
 metadata:
   audience: users
   workflow: general
@@ -192,6 +192,6 @@ The v1 API used: `api.example.com/v1/messages`
 
 ## Skill Discovery Paths
 
-OpenCode searches these locations:
+Agents search these locations:
 - Project: `.agents/skills/<name>/SKILL.md`
 - Global: `~/.agents/skills/<name>/SKILL.md`

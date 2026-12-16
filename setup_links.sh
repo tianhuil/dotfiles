@@ -4,7 +4,7 @@ set -euo pipefail
 # Expose the shared ~/.agents tree to every agent harness via per-entry symlinks.
 # setup.sh runs this AFTER stow, so ~/.agents/{skills,commands} already exist.
 #
-#   ~/.agents/skills/<name>/   — pi and opencode read natively; Claude Code does not
+#   ~/.agents/skills/<name>/   — pi reads natively; Claude Code does not
 #   ~/.agents/commands/*.md    — no tool reads this; linked into each tool's command dir
 #   ~/.pi/agent/AGENTS.md      — global instructions; Claude reads ~/.claude/CLAUDE.md
 #
@@ -40,11 +40,10 @@ is_md()    { [ -f "$1" ] && [[ "$1" == *.md ]]; }
 link_each "$SRC/skills"   "$HOME/.claude/skills"            is_skill
 link_each "$SRC/commands" "$HOME/.claude/commands"          is_md
 link_each "$SRC/commands" "$HOME/.pi/agent/prompts"         is_md
-link_each "$SRC/commands" "$HOME/.config/opencode/commands" is_md
 
 # Global instructions: Claude reads CLAUDE.md; pi's AGENTS.md is the shared source.
 if [ ! -e "$HOME/.claude/CLAUDE.md" ] || [ -L "$HOME/.claude/CLAUDE.md" ]; then
   ln -sfn "$HOME/.pi/agent/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 fi
 
-echo "Linked ~/.agents skills/commands → Claude, pi, opencode"
+echo "Linked ~/.agents skills/commands → Claude, pi"

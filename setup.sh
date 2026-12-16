@@ -15,7 +15,7 @@ command -v stow >/dev/null || { echo "Install stow first: brew install stow"; ex
 # local-only: e.g. `env` holds a gitignored secret (.env.local) and is absent
 # in a fresh clone on any platform — stowing it would abort otherwise.
 cd "$SCRIPT_DIR/home"
-ALL_PKGS=(shell git ssh node bun tmux stubby bin scripts cursor zellij worktrunk opencode env omp pi agents)
+ALL_PKGS=(shell git ssh node bun tmux stubby bin scripts cursor zellij worktrunk env omp pi agents)
 PKGS=()
 for pkg in "${ALL_PKGS[@]}"; do
   [ -d "$pkg" ] && PKGS+=("$pkg")
@@ -102,18 +102,10 @@ git config --global core.excludesfile '~/.gitignore_global'
 cd "$SCRIPT_DIR"
 git submodule update --init --recursive
 
-# Build local open-queue plugin
-if [ -d ~/.config/opencode/plugins/open-queue ] && command -v bun >/dev/null 2>&1; then
-  (cd ~/.config/opencode/plugins/open-queue && bun install && bun run build)
-fi
-
 # Install pi extension dependencies.
 if [ -d ~/.pi/agent/extensions/models-filter ] && command -v bun >/dev/null 2>&1; then
   (cd ~/.pi/agent/extensions/models-filter && bun install)
 fi
-
-# RTK opencode integration
-command -v rtk >/dev/null 2>&1 && rtk init -g --opencode
 
 # Generate cached shell init/completion files (avoids subprocess on every shell start)
 # Usage: cache_output <command> <args...> <output-file>

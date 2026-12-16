@@ -85,8 +85,6 @@ fi
 # worktrunk aliases
 alias ws='wt switch'
 alias wsc='wt switch --create'
-alias wso='wt switch --execute=opencode'
-alias wsco='wt switch --create --execute=opencode'
 
 # Zellij: auto-rename tab to git repo basename
 if command -v zellij &>/dev/null && [[ -n "$ZELLIJ" ]]; then

@@ -33,5 +33,5 @@ the workspace (audit of 101 build-worktree sessions).
   summaries and are lost.
 - Agents in those sessions never opened Pi's full-output file (0 of 9); they
   reran narrower commands instead.
-- rtk stays installed for OpenCode (`setup.sh` runs `rtk init -g --opencode`).
+- rtk was kept for OpenCode (`setup.sh` ran `rtk init -g --opencode`); OpenCode has since been removed.
   Revisit Pi only if rtk stops rewriting commands it cannot run faithfully.

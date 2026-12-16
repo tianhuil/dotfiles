@@ -18,7 +18,7 @@ agent session — no per-call startup cost.
 | `@web` | web-search-prime (remote) | `ZAI_API_KEY` | `web-search` |
 | `@serena` | serena (local HTTP) | None | `serena` |
 
-API keys live in `~/.config/opencode/` (see AGENTS.md there for the table).
+API keys live in `~/.config/api-keys/` (see the API Keys table in the dotfiles AGENTS.md).
 
 ## Commands
 
@@ -36,7 +36,7 @@ mcpc close @<name>
 ## Connecting a Session
 
 Sessions are created with `mcpc connect`. Each server definition comes from a
-JSON config (e.g. `/tmp/mcp-servers.json`) or the OpenCode MCP config. See the
+JSON config (e.g. `/tmp/mcp-servers.json`). See the
 **web-search-setup** skill for a worked example of connecting `@web`.
 
 General pattern:

@@ -1,6 +1,6 @@
 ---
 name: dotfiles-skills-management
-description: Dotfiles-specific guidance for agent configuration and shared skills. Use when changing home/opencode/.config/opencode/agents/, opencode.json, the shared home/agents/.agents/skills/ tree, setup_skills.sh, or the Anthropic skills submodule. For general skill ownership, installation, updates, and audits, first use skill-management.
+description: Dotfiles-specific guidance for agent configuration and shared skills. Use when changing the shared home/agents/.agents/skills/ tree, setup_skills.sh, or the Anthropic skills submodule. For general skill ownership, installation, updates, and audits, first use skill-management.
 ---
 
 # Dotfiles skill management
@@ -9,15 +9,13 @@ Use `home/agents/.agents/skills/skill-management/SKILL.md` for the general workf
 
 ## Repository layout
 
-- OpenCode agents live in `home/opencode/.config/opencode/agents/`.
 - Shared repo-owned skills live in `home/agents/.agents/skills/`.
 - `home/agents/.agents/skills/` is the source of truth; GNU Stow exposes it at `~/.agents/skills/`.
-- Both pi and OpenCode discover shared skills from `~/.agents/skills/`. Claude Code does not, so `setup_links.sh` (run by `setup.sh` after stow) symlinks each skill into `~/.claude/skills/`.
-- Shared slash commands live in `home/agents/.agents/commands/`; `setup_links.sh` symlinks each into `~/.claude/commands/`, `~/.pi/agent/prompts/`, and `~/.config/opencode/commands/`. Keep them portable: `description`/`argument-hint` frontmatter and `$ARGUMENTS` only (`$1` is 0-based in Claude, 1-based in pi; pi expands neither `` !`cmd` `` nor `@file`). opencode-only commands stay in `home/opencode/.config/opencode/commands/`.
+- pi discovers shared skills from `~/.agents/skills/`. Claude Code does not, so `setup_links.sh` (run by `setup.sh` after stow) symlinks each skill into `~/.claude/skills/`.
+- Shared slash commands live in `home/agents/.agents/commands/`; `setup_links.sh` symlinks each into `~/.claude/commands/`, and `~/.pi/agent/prompts/`. Keep them portable: `description`/`argument-hint` frontmatter and `$ARGUMENTS` only (`$1` is 0-based in Claude, 1-based in pi; pi expands neither `` !`cmd` `` nor `@file`).
 - `~/.claude/CLAUDE.md` is linked to `~/.pi/agent/AGENTS.md` (the shared global instructions).
 - This repo's project skills (`.agents/skills/`) reach Claude through the committed symlink `.claude/skills -> ../.agents/skills`.
 - Do not edit live files under `~/.agents/skills/`; edit the repository source.
-- The OpenCode package intentionally has no duplicate skills directory.
 
 Unlike the generic `skill-management` example, repo-owned skills here are stowed directly by skill name rather than placed under `.agents/skills/local/`.
 
@@ -27,7 +25,7 @@ This repository installs external skills into the shared global directory throug
 
 The setup script is still needed because this repository:
 
-- installs a shared global set for pi and OpenCode, not only project-local skills;
+- installs a shared global set for pi, not only project-local skills;
 - supports wildcard remote collections;
 - removes CLI ownership and stale lock entries before Stow claims repo-owned names; and
 - refreshes remote skills during `./setup.sh`.

@@ -31,7 +31,7 @@ Host Clone.
 ## GNU Stow layout
 
 The `home/` directory is the Stow root. Each package (`shell/`, `git/`,
-`opencode/`, and so on) mirrors `$HOME` internally:
+`agents/`, and so on) mirrors `$HOME` internally:
 
 ```
 home/            ← Stow root
@@ -39,8 +39,6 @@ home/            ← Stow root
     .bashrc       → ~/.bashrc
   git/
     .gitconfig    → ~/.gitconfig
-  opencode/
-    .config/opencode/…  → ~/.config/opencode/…
   agents/
     .agents/skills/<name>  → ~/.agents/skills/<name>
 ```
@@ -66,7 +64,7 @@ Detailed guidance for working in this directory lives in project skills under
 
 | Service                 | File                                  | Env Var            |
 | ----------------------- | ------------------------------------- | ------------------ |
-| z.ai (web-search-prime) | `~/.config/opencode/zai-api-key`      | `ZAI_API_KEY`      |
-| Context7                | `~/.config/opencode/context7-api-key` | `CONTEXT7_API_KEY` |
+| z.ai (web-search-prime) | `~/.config/api-keys/zai-api-key`     | `ZAI_API_KEY`      |
+| Context7                | `~/.config/api-keys/context7-api-key` | `CONTEXT7_API_KEY` |
 
-Load with: `export KEY_NAME=$(tr -d '\n\r' < ~/.config/opencode/<file>)`
+Load with: `export KEY_NAME=$(tr -d '\n\r' < ~/.config/api-keys/<file>)`

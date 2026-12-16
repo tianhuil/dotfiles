@@ -40,11 +40,6 @@ if [ -d "$_pi_node_base" ]; then
 fi
 unset _pi_node_bin _pi_node_base
 
-# opencode when on Linux
-if [ -d "$HOME/.opencode/bin" ]; then
-  export PATH=$PATH:$HOME/.opencode/bin
-fi
-
 # Go SDK binary dir (Ubuntu/Ansible installs to /usr/local/go; macOS uses brew)
 [ -d /usr/local/go/bin ] && export PATH="$PATH:/usr/local/go/bin"
 # Go workspace

@@ -1,14 +1,13 @@
 ---
 name: vercel-ai-sdk-models
 description: >-
-  Configure and use custom LLM models with Vercel AI SDK and OpenCode CLI.
+  Configure and use custom LLM models with Vercel AI SDK.
   Covers OpenAI-compatible providers (opencode.ai Zen, z.ai), Google Gemini,
   and other custom endpoints. Use when setting up models in a project using
-  @ai-sdk/openai-compatible or @ai-sdk/google, or when configuring OpenCode CLI
-  to use custom model providers.
+  @ai-sdk/openai-compatible or @ai-sdk/google.
 ---
 
-# Vercel AI SDK Custom Models & OpenCode CLI Configuration
+# Vercel AI SDK Custom Models
 
 ## Models
 
@@ -85,92 +84,6 @@ const { text } = await generateText({
   model: google("gemini-2.5-flash"),
   prompt: "Hello world",
 })
-```
-
----
-
-## OpenCode CLI Configuration
-
-Add providers to `opencode.json` (project-level) or `~/.config/opencode/opencode.json` (global).
-
-### OpenCode Zen (Free Models)
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "opencode-zen": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "OpenCode Zen (free)",
-      "options": {
-        "baseURL": "https://opencode.ai/zen/v1",
-        "apiKey": "public"
-      },
-      "models": {
-        "big-pickle": { "name": "Big Pickle" },
-        "minimax-m2.5-free": { "name": "MiniMax M2.5 Free" },
-        "hy3-preview-free": { "name": "HY3 Preview Free" },
-        "nemotron-3-super-free": { "name": "Nemotron 3 Super Free" },
-        "gpt-5-nano": { "name": "GPT-5 Nano" }
-      }
-    }
-  }
-}
-```
-
-### z.ai Models
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "zai": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "z.ai",
-      "options": {
-        "baseURL": "https://api.z.ai/api/coding/paas/v4",
-        "apiKey": "{env:ZAI_API_KEY}"
-      },
-      "models": {
-        "glm-5-turbo": { "name": "GLM-5 Turbo" },
-        "GLM-4.5-Air": { "name": "GLM-4.5 Air" }
-      }
-    }
-  }
-}
-```
-
-### Google Gemini
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "google": {
-      "models": {
-        "gemini-2.5-flash": { "name": "Gemini 2.5 Flash" }
-      }
-    }
-  }
-}
-```
-
-Google is a built-in provider in OpenCode. Set `GOOGLE_GENERATIVE_AI_API_KEY` in your environment. No `npm` or `options` needed.
-
-### Selecting a Model at Runtime
-
-In OpenCode CLI, switch models interactively or via flag:
-
-```bash
-# Interactive model picker
-opencode
-
-# Then press Ctrl+K (or use /model command) to select a model
-
-# Or specify directly
-opencode --model opencode-zen:big-pickle
-opencode --model zai:glm-5-turbo
-opencode --model google:gemini-2.5-flash
 ```
 
 ---

@@ -18,7 +18,7 @@ a Host Clone (`setup.sh`, falling back to `setup_links.sh` where there is no
 ## GNU Stow directory
 
 The `dotfiles/home` folder is the **Stow root**. It contains per-package
-subdirectories (`shell/`, `git/`, `ssh/`, `opencode/`, and so on), each
+subdirectories (`shell/`, `git/`, `ssh/`, `agents/`, and so on), each
 mirroring `$HOME` internally. Running the setup script in a Host Clone
 (`setup.sh`, or `setup_links.sh` where there is no `setup.sh`) invokes `stow` to symlink each package's files into `$HOME`.
 
@@ -29,8 +29,6 @@ dotfiles/home/            ← Stow root
     .coreenv      → ~/.coreenv
   git/
     .gitconfig    → ~/.gitconfig
-  opencode/
-    .config/opencode/…  → ~/.config/opencode/…
   agents/
     .agents/skills/<name>  → ~/.agents/skills/<name>
 ```

@@ -18,7 +18,7 @@ web-search skill (or the built-in `web_search` tool) for searching.
 ## Install & connect
 
 ```bash
-export ZAI_API_KEY=$(tr -d '\n\r' < ~/.config/opencode/zai-api-key)
+export ZAI_API_KEY=$(tr -d '\n\r' < ~/.config/api-keys/zai-api-key)
 mcpc connect /tmp/mcp-servers.json:web-search-prime @web 2>/dev/null || {
   cat > /tmp/mcp-servers.json << 'EOF'
 {
