@@ -37,7 +37,7 @@ mcpc close @<name>
 
 Sessions are created with `mcpc connect`. Each server definition comes from a
 JSON config (e.g. `/tmp/mcp-servers.json`). See the
-**web-search-setup** skill for a worked example of connecting `@web`.
+**web-search** skill's setup section for a worked example of connecting `@web`.
 
 General pattern:
 

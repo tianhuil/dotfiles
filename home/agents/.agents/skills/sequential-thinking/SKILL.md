@@ -16,7 +16,7 @@ Structured multi-step reasoning using the [sequential-thinking](https://github.c
 
 ## Prerequisites
 
-- `mcpc` installed globally (`npm install -g @apify/mcpc`)
+- `mcpc` (see `mcpc-session-mgmt`)
 - `bun` installed (for the sequential-thinking stdio server)
 
 ## Setup

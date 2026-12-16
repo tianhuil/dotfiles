@@ -54,10 +54,9 @@ Detailed guidance for working in this directory lives in project skills under
 
 - `dotfiles-architecture`
 - `dotfiles-shell-config`
-- `dotfiles-skills-management`
-- `dotfiles-agent-skills-cli`
+- `dotfiles-agent-skills`
 - `dotfiles-orca-bin`
-- `dotfiles-omp-validation`
+- `omp`
 - `dotfiles-typecheck`
 
 ## API Keys

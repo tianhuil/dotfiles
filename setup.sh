@@ -98,10 +98,6 @@ git config --global core.excludesfile '~/.gitignore_global'
 # Claude Code default permission mode (see setup_claude.sh for why it's not stowed)
 "$SCRIPT_DIR/setup_claude.sh"
 
-# Init submodules
-cd "$SCRIPT_DIR"
-git submodule update --init --recursive
-
 # Install pi extension dependencies.
 if [ -d ~/.pi/agent/extensions/models-filter ] && command -v bun >/dev/null 2>&1; then
   (cd ~/.pi/agent/extensions/models-filter && bun install)

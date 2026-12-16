@@ -1,9 +1,4 @@
----
-name: dotfiles-omp-validation
-description: Validating Oh My Pi (OMP) config changes in the dotfiles repo via the `omp --mode rpc` smoke test. Use after editing config.yml, models.yml, or extensions to catch load errors, unrecognized models, or extension factory crashes before they silently break OMP. Covers the JSONL pipe command, the ready / extension_error / available_commands_update / prompt_result signals, and the --no-session / --cwd flags. See also the omp-extension-debug skill for extension model-resolution debugging.
----
-
-# Oh My Pi (OMP) Config Validation via RPC
+# OMP config validation via RPC
 
 Changes to `config.yml`, `models.yml`, or extensions can silently break OMP
 (load errors, unrecognized models, extension factory crashes). Validate with RPC:
@@ -36,7 +31,3 @@ grep -q '"name":"wt-build"' /tmp/rpc.jsonl && echo "PASS: registered" || echo "F
 stdin read, so piping one command at startup captures both the registration burst
 and a handler smoke test in a single run. Pipe `echo` sends one frame then closes
 stdin — omp sees EOF after processing it and exits cleanly.
-
-> Extension-specific debugging (e.g. `ctx.models.resolve()` returning undefined,
-> `modelRoles` null overrides) is covered by the `omp-extension-debug` skill (and
-> general OMP orientation is in the `omp` skill, both under `.omp/skills/`).

@@ -13,6 +13,8 @@ Keep three classes separate:
 
 ## Write a new skill
 
+For frontmatter, naming, and content best practices, read [`authoring.md`](authoring.md). User-wide skills in the dotfiles repo go in `dotfiles/home/agents/.agents/skills/` (see `dotfiles-agent-skills`).
+
 Always author skills under `.agents/skills/`, never `.claude/skills/`. Expose the whole directory to Claude Code with one committed symlink: `.claude/skills -> ../.agents/skills`.
 
 1. Put the source in `.agents/skills/<name>/SKILL.md`, directly under `.agents/skills/`. Claude Code reads only one level, so it misses `.agents/skills/local/<name>/`.
@@ -100,6 +102,7 @@ The pointer supports only on-demand skill use; Claude Code auto-loads skills onl
 
 Read these only when changing this skill or investigating discovery behavior:
 
+- `authoring.md` — skill format, naming, and best practices.
 - `research.md` — verification evidence: claim matrix, CLI versions, CLAUDE.md pointer experiments.
 - `tests/skill-claims-test.sh` — re-runs every claim against the installed `pi` and `claude` CLIs (`--pi`, `--claude`, `--online` for the `npx skills` lockfile test).
 

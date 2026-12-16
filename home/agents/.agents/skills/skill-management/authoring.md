@@ -1,6 +1,4 @@
----
-description: Create agent skills following best practices
----
+# Authoring skills: format and best practices
 
 ## Skill Locations
 

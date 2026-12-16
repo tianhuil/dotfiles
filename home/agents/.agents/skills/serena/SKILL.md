@@ -22,7 +22,7 @@ Serena provides IDE-like semantic code tools operating at the symbol level.
 It is more reliable and token-efficient than text-based search-and-replace for
 structured code changes in large codebases.
 
-**Prerequisite**: `uv` must be installed. `mcpc` (`npm install -g @apify/mcpc`) for persistent sessions.
+**Prerequisite**: `uv` must be installed. `mcpc` (see `mcpc-session-mgmt`) for persistent sessions.
 
 ## Architecture
 

@@ -1,7 +1,7 @@
 ---
 name: web-search
-description: Default web-search skill — the first choice for any "search the web", "look up", "find information about", "what's the latest on", or general research request, using the web-search-prime MCP server through the mcpc CLI. READ THIS SKILL FIRST before doing any web searches.
-allowed-tools: Bash(mcpc *)
+description: Default web-search skill — the first choice for any "search the web", "look up", "find information about", "what's the latest on", or general research request, using the web-search-prime MCP server through the mcpc CLI. READ THIS SKILL FIRST before doing any web searches. Also holds the one-time `@web` session setup.
+allowed-tools: Bash(mcpc *), Bash(npm install *)
 ---
 # Web Search via mcpc
 
@@ -80,3 +80,24 @@ Prefer these tools over curl-cffi (use only when a specific URL is consistently 
 - If session is stale, run `mcpc connect /tmp/mcp-servers.json:web-search-prime @web` to reconnect
 - Warm calls take ~2s (0.3s CLI overhead + ~1.5s API latency)
 
+## One-time setup
+
+Needs `mcpc` (see `mcpc-session-mgmt`) and `ZAI_API_KEY` (API Keys table in the dotfiles AGENTS.md). Run once; reconnect with the same line if `@web` goes stale.
+
+```bash
+export ZAI_API_KEY=$(tr -d '\n\r' < ~/.config/api-keys/zai-api-key)
+mcpc connect /tmp/mcp-servers.json:web-search-prime @web 2>/dev/null || {
+  cat > /tmp/mcp-servers.json << 'EOF'
+{
+  "mcpServers": {
+    "web-search-prime": {
+      "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+      "headers": { "Authorization": "Bearer ${ZAI_API_KEY}" }
+    }
+  }
+}
+EOF
+  mcpc connect /tmp/mcp-servers.json:web-search-prime @web
+}
+mcpc @web tools-list   # verify
+```

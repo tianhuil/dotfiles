@@ -12,13 +12,13 @@ Choose the smallest design workflow that makes the work deterministic. Designs a
 
 ## Choose a workflow
 
-Use [`../prototype-design/SKILL.md`](../prototype-design/SKILL.md) when a major technical uncertainty—such as external API behavior, dependency compatibility, or integration feasibility—can be reduced by building and running a small disposable prototype alongside the design. It still uses the simple/large format selection below.
+Use the `prototype` skill when a major technical uncertainty—such as external API behavior, dependency compatibility, or integration feasibility—can be reduced by building and running a small disposable prototype alongside the design. It still uses the simple/large format selection below.
 
 Otherwise, use this design workflow directly.
 
 ## Choose a format
 
-Use [`../simple-design/SKILL.md`](../simple-design/SKILL.md) when **all** of these are true:
+Use the `agent-requirements-spec` skill when **all** of these are true:
 
 - one component or one existing seam contains the change;
 - the work fits one implementation session and one owner;
@@ -36,7 +36,7 @@ Use [`../large-design/SKILL.md`](../large-design/SKILL.md) when **any** of these
 - a false-green acceptance result could hide missing behavior, data-integrity risk, or an unsafe claim; or
 - ownership, source of truth, failure classification, or completion cannot be stated compactly.
 
-When uncertain, choose the simple format. Use the large format only when a trigger above concretely applies, not because one might. A simple design may be upgraded to a large design when exploration reveals a trigger above. Run the selected skill as a separate skill so its scope and context remain clear.
+When uncertain, choose `agent-requirements-spec`. Use the large format only when a trigger above concretely applies, not because one might. A small spec may be upgraded to a large design when exploration reveals a trigger above. Run the selected skill as a separate skill so its scope and context remain clear.
 
 ## Milestones
 
@@ -56,4 +56,4 @@ Apply [`common-rules.md`](common-rules.md) to either format.
 
 ## Review choice
 
-A focused self-check is sufficient for a low-risk simple design. Use an independent adversarial reviewer for every Critical/High-risk large design. The reviewer should attack ambiguity, missing cases, false-green paths, circular gates, silent skips, contradictory modes, unverified assumptions, unstable evidence, and design/code drift. This is separate from later implementation code review: code review cannot prove that the original design was complete.
+A focused self-check is sufficient for a low-risk small spec. Use an independent adversarial reviewer for every Critical/High-risk large design. The reviewer should attack ambiguity, missing cases, false-green paths, circular gates, silent skips, contradictory modes, unverified assumptions, unstable evidence, and design/code drift. This is separate from later implementation code review: code review cannot prove that the original design was complete.

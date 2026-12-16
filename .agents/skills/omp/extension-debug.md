@@ -1,9 +1,4 @@
----
-name: omp-extension-debug
-description: Debug loop for OMP extension model resolution — ctx.models.resolve() returning undefined, config null overrides crashing getModelRole, and related extension issues. Use when an OMP extension command crashes on model lookup or resolve() silently returns undefined.
----
-
-# Debug Loop for Extension Model Resolution
+# Debug loop for extension model resolution
 
 ## The loop (as applied to `/z-rename` crash)
 

@@ -179,7 +179,7 @@ cd "$WORKTREE_PATH" && bash $S/run-local-ci.sh "$PR_NUMBER" "$(git rev-parse HEA
 
 This output is the CI evidence; `gh pr checks` passes even when local-ci never ran.
 
-- `MERGE_CONFLICT=true`: resume the worker to rebase with the `resolve-merge-conflict` skill. Conflicts in designs, `AGENTS.md`, or protected paths mean the Contract changed: `BLOCKED`; ask the user.
+- `MERGE_CONFLICT=true`: resume the worker to rebase with the `resolving-merge-conflicts` skill. Conflicts in designs, `AGENTS.md`, or protected paths mean the Contract changed: `BLOCKED`; ask the user.
 
   ```bash
   cd "$WORKTREE_PATH" && git fetch origin "${BASE_BRANCH#origin/}" && git rebase "$BASE_BRANCH"   # worker runs this
