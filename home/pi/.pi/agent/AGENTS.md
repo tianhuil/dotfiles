@@ -10,6 +10,10 @@ A **Defined Term** is a word or phrase that has a unique and precise meaning th
 - The first time you use it, also make it **bold** and define its meaning
 - Never use a synonym or write it in lowercase (e.g., in this document, don't use "defined term" or just "term" if Defined Term was meant)
 
+## Solutions over complaints
+
+Never report a gap, bug, or missing piece without proposing a concrete fix alongside it. A complaint without a solution is not a complete answer.
+
 ## Verification honesty
 
 - Say "verified" only about what you ran or observed in this session. If output was cut off, re-run it to a file and read the end before drawing a conclusion.
