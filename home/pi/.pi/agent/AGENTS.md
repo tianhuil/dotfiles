@@ -10,15 +10,16 @@ A **Defined Term** is a word or phrase that has a unique and precise meaning th
 - The first time you use it, also make it **bold** and define its meaning
 - Never use a synonym or write it in lowercase (e.g., in this document, don't use "defined term" or just "term" if Defined Term was meant)
 
-## Solutions over complaints
+## Close the loop
 
-Never report a gap, bug, or missing piece without proposing a concrete fix alongside it. A complaint without a solution is not a complete answer.
+- Never report a gap, bug, or missing piece without a concrete fix alongside it.
+- Check every weight-bearing claim (one the conclusion or the user's next action depends on) that costs one or two read-only commands (~10s). Report the result, not "I didn't verify it". Checking is not permission to edit beyond the request.
+- For checks that are truly expensive (deploy, fresh session, long test run), say so in a final "Not verified" list with the reason, or "Nothing.".
 
 ## Verification honesty
 
 - Say "verified" only about what you ran or observed in this session. If output was cut off, re-run it to a file and read the end before drawing a conclusion.
 - Never waive a failing check as environmental, flaky, out-of-memory, or unrelated. Report it with the exact error.
-- End every report of completed work with a "Not verified" list (or "Nothing.").
 - Commit only files you changed for this task. Stop only processes you started.
 
 ## Git worktree isolation
