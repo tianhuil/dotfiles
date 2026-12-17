@@ -42,6 +42,7 @@ metadata:
 - Write in third person
 - Include both what the skill does and when to use it
 - Be specific and include key terms
+- Carry the whole trigger ("Use when ..."): the description is loaded into every session, so `AGENTS.md` should never have to name the skill
 
 ## Best Practices
 
@@ -166,6 +167,7 @@ The v1 API used: `api.example.com/v1/messages`
 
 ### Core quality
 - [ ] Description is specific with key terms and usage context
+- [ ] `AGENTS.md` does not need to point at this skill for it to trigger
 - [ ] SKILL.md under 500 lines
 - [ ] Separate files for additional details
 - [ ] No time-sensitive info (or in "old patterns" section)

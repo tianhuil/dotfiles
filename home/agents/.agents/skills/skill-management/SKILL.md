@@ -27,6 +27,15 @@ Always author skills under `.agents/skills/`, never `.claude/skills/`. Expose th
    The link carries every skill's supporting files and subfolders. Do not create per-skill or per-file links.
 3. Verify both paths resolve: `cat .claude/skills/<name>/SKILL.md`.
 
+## Do not reference skills from AGENTS.md
+
+Harnesses load every skill's name and description into context, so the description is the trigger. Do not name a skill in `AGENTS.md` or `CLAUDE.md` to say "use skill X for Y": the pointer duplicates the trigger, goes stale on rename, and breaks where the skill is not installed. (A loaded skill handing off to another skill mid-workflow is fine.)
+
+- Put the trigger in the target skill's `description` ("Use when ...").
+- If a rule must always hold, state the rule in `AGENTS.md` itself; keep only task-specific detail in the skill.
+- When editing an `AGENTS.md`, delete existing skill pointers and fix the target's description if it would not trigger without them.
+- Exception: a harness that does not register skills (see the `CLAUDE.md` bridge below). A pointer to the skills directory is the only trigger there.
+
 ## Manage project skills
 
 1. Inspect the repository before changing it:

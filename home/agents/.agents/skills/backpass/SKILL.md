@@ -45,4 +45,6 @@ Show the user each proposed edit with its evidence quotes. The user decides ever
 
 Rejections are remembered, so a rejected edit stays rejected until more sessions back it.
 
+Do not accept an edit that adds a skill name to `AGENTS.md` or `CLAUDE.md`: skill descriptions are already in context and are the trigger. Reject it, or move the wording into that skill's `description` (see `skill-management`).
+
 Done when apply reports the written edits, or the user has rejected them all.
