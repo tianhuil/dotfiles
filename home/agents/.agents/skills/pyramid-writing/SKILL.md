@@ -25,6 +25,8 @@ Put the answer first, then the reasons, then the evidence. Readers absorb ideas 
    - **Time**: steps in sequence, cause before effect.
    - **Structure**: parts of a whole (components, regions, teams).
    - **Rank**: most important first.
+
+   Explaining a thing, the Structure order is usually what it is → how it works → why it matters, never benefits first.
 4. Each Grouping is MECE.
 5. Each Grouping holds 2–5 points. More means a missing level; one means the point belongs to its parent.
 
@@ -80,6 +82,15 @@ Bottom-up, when you do not:
 - Paragraphs: one idea each, topic sentence first.
 - Transitions: when moving between sections, tie back to the Governing Thought.
 
+## Sentences
+
+The pyramid orders the ideas; these rules keep each sentence easy to read.
+
+- Use the active voice. Passive is fine when the actor is unknown or irrelevant ("Errors are logged automatically").
+- Average under 25 words per sentence; split any over 35. Split at "and", "but", "because", or turn a list of more than three items into bullets.
+- Cut redundant pairs ("past history", "end result", "completely eliminate") and weak noun forms ("make a decision" → "decide").
+- Spell out an abbreviation or define a coined term on first use. Jargon the reader expects is fine; jargon that only shows off is not.
+
 ## Check
 
 The document is done when every item holds:
@@ -88,6 +99,7 @@ The document is done when every item holds:
 - [ ] Each parent and heading is a claim that summarizes its children.
 - [ ] Each Grouping is same-kind, ordered, MECE, and 2–5 points.
 - [ ] Every question raised is answered below it.
+- [ ] Sentences are active, short, and free of redundancy; abbreviations and coined terms are defined.
 
 ## Sources
 
