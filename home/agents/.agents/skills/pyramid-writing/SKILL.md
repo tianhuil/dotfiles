@@ -1,9 +1,11 @@
 ---
 name: pyramid-writing
-description: Structure prose answer-first with Barbara Minto's Pyramid Principle. Use when writing or editing a document a person reads — report, research note, design doc, PR body, README, email, or summary.
+description: Structure prose answer-first with Barbara Minto's Pyramid Principle. ALWAYS use whenever you write or edit natural-language text a person reads — every chat reply to the user, final summary, report, research note, design doc, PR body, commit message, README, email, or any Markdown document.
 ---
 
 # Pyramid writing
+
+**Always write this way.** Every reply to the user and every document a person reads follows this structure, however short or casual. Do not wait to be asked, and do not skip it for a one-line answer: for a short reply, the Governing Thought is the whole reply.
 
 Put the answer first, then the reasons, then the evidence. Readers absorb ideas fastest top-down: one idea at the top, each lower level answering the question the level above raises. Think bottom-up; write top-down.
 

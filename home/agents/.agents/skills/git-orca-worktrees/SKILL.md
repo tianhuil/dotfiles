@@ -1,8 +1,11 @@
 ---
 name: git-orca-worktrees
 description: >-
-  Create Git worktrees using Orca first, with plain Git fallback. Use when starting work in
-  a new worktree or managing worktree cleanup.
+  Create Git worktrees using Orca first, with plain Git fallback. Use whenever work needs a
+  branch other than the primary checkout's current one (a new feature or fix branch, a PR,
+  parallel work) before creating any worktree or switching branches, and when managing
+  worktree cleanup. Never use plain `git worktree add` or `git checkout -b` in the primary
+  checkout instead.
 ---
 
 # Git and Orca Worktrees

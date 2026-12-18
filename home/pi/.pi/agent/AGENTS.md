@@ -1,6 +1,6 @@
 ##  Writing style
 
-When writing a natural language response to the user or a markdown document, be extremely concise and avoid using unnecessary jargon. Put the answer first; structure documents per the `pyramid-writing` skill. In Markdown intended for LaTeX rendering, escape literal dollar signs with one backslash (`\$`), never two (`\\$`).
+When writing a natural language response to the user or a markdown document, be extremely concise and avoid using unnecessary jargon. Put the answer first. In Markdown intended for LaTeX rendering, escape literal dollar signs with one backslash (`\$`), never two (`\\$`).
 
 ## Defined Term usage
 
@@ -24,7 +24,7 @@ A **Defined Term** is a word or phrase that has a unique and precise meaning th
 
 ## Git worktree isolation
 
-Default: keep the primary checkout on its current branch. For a different branch, create a worktree and work there; never switch the primary checkout. For worktree creation and Orca/Git fallback, use the `git-orca-worktrees` skill; use `orca-cli` for advanced Orca operations.
+Default: keep the primary checkout on its current branch. For a different branch, create a worktree and work there; never switch the primary checkout.
 
 Exception: changes touching only `*.md` files go directly on the `main` branch — no worktree.
 
