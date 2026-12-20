@@ -30,9 +30,9 @@ a worktree as a subfolder of the repo checkout.
 - Direct creation: `ORCA worktree create --name <name> --parent-worktree active`. Omit
   `--no-parent`: the parent link groups related work and is what cleanup walks.
 
-## 3. Merge closes the workspace
+## 3. A merged or closed PR closes the workspace
 
-When the work's PR merges, remove the Orca workspace and its git worktree:
+When the work's PR merges or closes, remove the Orca workspace and its git worktree:
 
 ```bash
 ORCA worktree rm --worktree <selector> --delete-branch
