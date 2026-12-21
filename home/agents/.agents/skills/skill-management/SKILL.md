@@ -13,7 +13,7 @@ Keep three classes separate:
 
 ## Write a new skill
 
-For frontmatter, naming, and content best practices, read [`authoring.md`](authoring.md). User-wide skills in the dotfiles repo go in `dotfiles/home/agents/.agents/skills/` (see `dotfiles-agent-skills`).
+For frontmatter, naming, and content best practices, read [`authoring.md`](authoring.md). User-wide skills in the dotfiles repo go in that repo's `home/agents/.agents/skills/` (workspace sessions: see the `dotfiles-agent-skills` skill).
 
 Always author skills under `.agents/skills/`, never `.claude/skills/`. Expose the whole directory to Claude Code with one committed symlink: `.claude/skills -> ../.agents/skills`.
 
