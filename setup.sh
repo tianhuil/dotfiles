@@ -104,6 +104,9 @@ if [ -d ~/.pi/agent/extensions/models-filter ] && command -v bun >/dev/null 2>&1
   (cd ~/.pi/agent/extensions/models-filter && bun install)
 fi
 
+# Install or refresh pstack for Claude Code, pi, and Antigravity (agy).
+"$SCRIPT_DIR/setup_pstack.sh"
+
 # Generate cached shell init/completion files (avoids subprocess on every shell start)
 # Usage: cache_output <command> <args...> <output-file>
 cache_output() {

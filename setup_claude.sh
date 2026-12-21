@@ -12,7 +12,8 @@ set -euo pipefail
 #     gone; --permission-mode only lasts one session).
 # So we patch just this one key in place and leave the rest of the file alone.
 # Re-run ./setup.sh if something rewrites the file and drops it.
-# The same patch declares the pstack plugin (marketplace + enabled); Claude installs it on next start.
+# The same patch keeps the pstack plugin declared if settings.json is rewritten;
+# setup_pstack.sh runs the CLI commands that actually install the marketplace and plugin.
 
 command -v jq >/dev/null || { echo "WARNING: jq not found; skipping Claude settings" >&2; exit 0; }
 
