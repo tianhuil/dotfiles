@@ -30,6 +30,6 @@ Exception: changes touching only `*.md` files go directly on the `main` branch �
 
 ## Subagent
 
-When running sub-agents in pi, default to model `openai-codex/gpt-5.6-luna:medium` (effort goes in the model name; the `subagent` tool has no `effort` option) unless there is a compelling reason not to or the user says to use something else.  When unsure, use a sub-agent to save context of main thread.
+When running sub-agents in pi, default to model `zai/glm-5.3-flash:high` (effort goes in the model name; the `subagent` tool has no `effort` option) unless there is a compelling reason not to or the user says to use something else.  When unsure, use a sub-agent to save context of main thread.
 
 Prefer foreground subagents (`async: false`); on a non-obvious failure, retry once in the background. Do not switch modes when the user specified one, and do not retry when the failure names a task or input error.

@@ -11,15 +11,12 @@
     "git:github.com/michael-denyer/pstack-claude",
     "git:github.com/jonjonrankin/pi-caveman",
     "npm:pi-subagents@^0.78.0",
-    "npm:@lanlance/pi-btw",
-    "npm:pi-gemini-app"
+    "npm:@lanlance/pi-btw"
   ],
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.6-luna",
+  "defaultProvider": "zai",
+  "defaultModel": "glm-5.3-flash",
   "defaultThinkingLevel": "medium",
   "enabledModels": [
-    "openai-codex/gpt-5.6-luna",
-    "openai-codex/gpt-6.2-sol",
     "zai/glm-5.4",
     "zai/glm-5.3-flash"
   ],

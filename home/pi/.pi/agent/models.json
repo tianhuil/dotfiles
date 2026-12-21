@@ -8,36 +8,10 @@
 // Binary-thinking models get off + one "on" level; effort-string models get each
 // distinct effort tier.
 //
-// Effort models:  glm-5.3-flash and glm-5.4 (low/high/max), gpt-6.2-sol/luna (none/low/medium/high/xhigh/max)
+// Effort models:  glm-5.3-flash and glm-5.4 (low/high/max)
 
 {
   "providers": {
-    "openai-codex": {
-      "modelOverrides": {
-        "gpt-6.2-sol": {
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": null,
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh",
-            "max": "max"
-          }
-        },
-        "gpt-5.6-luna": {
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": null,
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh",
-            "max": "max"
-          }
-        }
-      }
-    },
     "zai": {
       "modelOverrides": {
         // GLM-5.4 family: reasoning_effort accepts low, high, max.
