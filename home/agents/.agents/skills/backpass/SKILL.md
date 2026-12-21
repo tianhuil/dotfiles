@@ -21,7 +21,7 @@ Done when `backpass --help` and `acpx --version` both run.
 - **Project**: run from the repo root. Trains the first existing of `AGENTS.md` / `CLAUDE.md`, plus skills in `skillsDir` (default `.agents/skills`).
 - **User**: add `--scope user`. Trains `~/.claude/CLAUDE.md` from Claude Code and Codex sessions across all projects.
 
-User scope writes through Stow links. `~/.claude/CLAUDE.md` resolves to the Host Clone `~/dotfiles/home/pi/.pi/agent/AGENTS.md`, and new user-level skills land in `~/.agents/skills/`, outside the repo. So in user scope, preview with `backpass apply --dry-run`, then port each edit the user accepts into the workspace source: `dotfiles/home/pi/.pi/agent/AGENTS.md`, and skills into `dotfiles/home/agents/.agents/skills/<name>/`. Deploy as `dotfiles/AGENTS.md` describes.
+User scope writes through Stow links. `~/.claude/CLAUDE.md` resolves to the Host Clone `~/dotfiles/home/agents/.agents/AGENTS.md`, and new user-level skills land in `~/.agents/skills/`, outside the repo. So in user scope, preview with `backpass apply --dry-run`, then port each edit the user accepts into the workspace source: `dotfiles/home/agents/.agents/AGENTS.md`, and skills into `dotfiles/home/agents/.agents/skills/<name>/`. Deploy as `dotfiles/AGENTS.md` describes.
 
 ## 3. Propose
 

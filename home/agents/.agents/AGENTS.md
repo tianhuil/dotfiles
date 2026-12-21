@@ -2,6 +2,10 @@
 
 When writing a natural language response to the user or a markdown document, be extremely concise and avoid using unnecessary jargon. Put the answer first. In Markdown intended for LaTeX rendering, escape literal dollar signs with one backslash (`\$`), never two (`\\$`).
 
+## File links
+
+Write every local file or directory reference as a Markdown link with an absolute path, e.g. `[note.md:2](/abs/path/note.md:2)`. Add `:line` or `:line:col` when pointing at a location. Use `~/…` only for paths outside the worktree. Never leave a path as plain text. Works in Orca chat (verified for `/tmp` files and directories).
+
 ## Defined Term usage
 
 A **Defined Term** is a word or phrase that has a unique and precise meaning that goes beyond its normal meaning in English or software engineering.  Every time you use a Defined Term:

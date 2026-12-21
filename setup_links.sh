@@ -6,7 +6,7 @@ set -euo pipefail
 #
 #   ~/.agents/skills/<name>/   — pi reads natively; Claude Code does not
 #   ~/.agents/commands/*.md    — no tool reads this; linked into each tool's command dir
-#   ~/.pi/agent/AGENTS.md      — global instructions; Claude reads ~/.claude/CLAUDE.md
+#   ~/.agents/AGENTS.md        — global instructions (source); linked to pi, Claude (CLAUDE.md), agy (GEMINI.md)
 #
 # Shared commands (home/agents/.agents/commands) must stay portable: only `description`/
 # `argument-hint` frontmatter and $ARGUMENTS ($1 is 0-based in Claude, 1-based in pi;
@@ -50,9 +50,18 @@ link_each "$SRC/skills"   "$HOME/.claude/skills"            is_skill
 link_each "$SRC/commands" "$HOME/.claude/commands"          is_md
 link_each "$SRC/commands" "$HOME/.pi/agent/prompts"         is_md
 
-# Global instructions: Claude reads CLAUDE.md; pi's AGENTS.md is the shared source.
-if [ ! -e "$HOME/.claude/CLAUDE.md" ] || [ -L "$HOME/.claude/CLAUDE.md" ]; then
-  ln -sfn "$HOME/.pi/agent/AGENTS.md" "$HOME/.claude/CLAUDE.md"
-fi
+# Global instructions: ~/.agents/AGENTS.md is the source; each harness reads its own name.
+link_instructions() {
+  local d=$1
+  if [ -e "$d" ] && [ ! -L "$d" ]; then
+    echo "WARNING: $d exists and is not a symlink; skipping" >&2
+    return 0
+  fi
+  mkdir -p "$(dirname "$d")"
+  ln -sfn "$SRC/AGENTS.md" "$d"
+}
+link_instructions "$HOME/.pi/agent/AGENTS.md"
+link_instructions "$HOME/.claude/CLAUDE.md"
+link_instructions "$HOME/.gemini/GEMINI.md"
 
-echo "Linked ~/.agents skills/commands → Claude, pi"
+echo "Linked ~/.agents skills/commands → Claude, pi, agy"
