@@ -1,14 +1,19 @@
-# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model` and spawn a general-purpose subagent). Alias entries in a panel list still count toward its fan-out.
-# `pi:<provider>/<model>:<thinking>` entries run through the pi CLI (see the arena skill, Phase B).
-# defaults: 3
-# budget: large (xhigh)
-feature, refactoring: claude-opus-5-5-xhigh-fast
-bug-fix: claude-opus-5-5-xhigh-fast
-perf-issue: claude-opus-5-5-xhigh-fast
-hillclimb: claude-opus-5-5-xhigh-fast
-judgment and prose: claude-opus-5-5-xhigh-fast
-arena runners: claude-opus-5-5-high-fast, pi:zai/glm-5.4:xhigh
-arena cross-judge pool: claude-opus-5-5-high-fast, pi:zai/glm-5.4:xhigh
-swarm workers: claude-opus-5-5-high-fast
-interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, pi:zai/glm-5.4:xhigh
+# pstack model configuration
+
+Per-role model overrides for pstack skills. Each pstack SKILL.md names its defaults in a Models section; the values here override those defaults. Delete a line to fall back to the skill default. A value of `inherit-parent` or `auto` runs that role on the parent session's model (the `Agent` call omits `model`); an alias entry in a panel list still counts toward that panel's fan-out. A model may carry a reasoning effort, as in `opus @xhigh` (levels: low, medium, high, xhigh, max); the role's subagent then runs at that level, each entry of a panel list on its own. `default effort` sets the level for a value without one; `session` starts from the parent session's effort. `session hook: off` stops the routing hook from injecting the poteto-mode mandate; any other value, or no line, leaves it on.
+
+feature, refactoring: sonnet
+bug-fix: opus
+perf-issue: opus
+hillclimb: opus
+judgment and prose: opus
+strongest judgment: fable
+arena runners: opus, fable, sonnet, pi:zai/glm-5.4:xhigh
+arena cross-judge pool: opus, fable, pi:zai/glm-5.4:xhigh
+swarm workers: opus
+interrogate reviewers: opus, fable, sonnet, pi:zai/glm-5.4:xhigh
+thermos reviewers: opus
+no-comments reviewer: opus
+
+default effort: session
+session hook: on
