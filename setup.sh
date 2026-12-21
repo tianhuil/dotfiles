@@ -15,6 +15,7 @@ command -v stow >/dev/null || { echo "Install stow first: brew install stow"; ex
 # local-only: e.g. `env` holds a gitignored secret (.env.local) and is absent
 # in a fresh clone on any platform — stowing it would abort otherwise.
 cd "$SCRIPT_DIR/home"
+# New package: create home/<pkg>/ mirroring $HOME, add it here, re-run this script.
 ALL_PKGS=(shell git ssh node bun tmux stubby bin scripts cursor zellij worktrunk env omp pi agents)
 PKGS=()
 for pkg in "${ALL_PKGS[@]}"; do

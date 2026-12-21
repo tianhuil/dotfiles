@@ -19,6 +19,10 @@ set -euo pipefail
 #      entries + installed copies before stow runs (setup.sh calls this script before
 #      stow), so `skills update` can never clobber the stowed repo versions.
 
+# Add a remote skill: append to REMOTE_SKILLS below, re-run setup.sh (never vendor it).
+# Add a repo-versioned skill: create home/agents/.agents/skills/<name>/SKILL.md, re-run
+# setup.sh (stow exposes it, setup_links.sh links it for Claude). Never edit ~/.agents/skills.
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AGENT="cline"                  # CLI alias whose global dir is ~/.agents/skills/
 DEST="$HOME/.agents/skills"

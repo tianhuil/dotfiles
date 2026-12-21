@@ -1,3 +1,6 @@
+# corerc — interactive shells only (aliases, functions, completions). Sourced by ~/.zshrc and ~/.bashrc.
+# Environment variables go in .coreenv. ~/.bash_profile only sources .bashrc and sets BASH_ENV; add nothing to it.
+
 # zoxide — zsh uses cached init from ~/.zshrc; bash inits here.
 if [ -n "$BASH_VERSION" ] && command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init bash)"

@@ -8,6 +8,10 @@ set -euo pipefail
 #   ~/.agents/commands/*.md    — no tool reads this; linked into each tool's command dir
 #   ~/.pi/agent/AGENTS.md      — global instructions; Claude reads ~/.claude/CLAUDE.md
 #
+# Shared commands (home/agents/.agents/commands) must stay portable: only `description`/
+# `argument-hint` frontmatter and $ARGUMENTS ($1 is 0-based in Claude, 1-based in pi;
+# pi expands neither !`cmd` nor @file).
+#
 # Entries the tool already owns (real files/dirs, e.g. Claude's synced/ or
 # plannotator-*) are never overwritten. Links whose source disappeared are pruned.
 

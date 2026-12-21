@@ -49,6 +49,10 @@ Clone; edit the matching workspace path instead. Re-run the same setup script
 the deploy uses only after adding a new package or file. In the workspace, `git
 diff` is the check for uncommitted dotfiles changes.
 
+## Validation
+
+After editing any `.ts` file, run `bun typecheck` (`tsc --noEmit`) from this directory.
+
 ## API Keys
 
 | Service                 | File                                  | Env Var            |
