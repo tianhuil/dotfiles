@@ -49,15 +49,10 @@ Clone; edit the matching workspace path instead. Re-run the same setup script
 the deploy uses only after adding a new package or file. In the workspace, `git
 diff` is the check for uncommitted dotfiles changes.
 
-Detailed guidance for working in this directory lives in project skills under
-`.agents/skills/`:
-
-- `dotfiles-architecture`
-- `dotfiles-shell-config`
-- `dotfiles-agent-skills`
-- `dotfiles-orca-bin`
-- `omp`
-- `dotfiles-typecheck`
+Detailed guidance for working in this directory lives in the workspace repo's
+skills under `.agents/skills/local/` at the workspace root:
+`dotfiles-architecture`, `dotfiles-shell-config`, `dotfiles-agent-skills`,
+`dotfiles-orca-bin`, and `dotfiles-typecheck`.
 
 ## API Keys
 
