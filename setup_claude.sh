@@ -12,11 +12,14 @@ set -euo pipefail
 #     gone; --permission-mode only lasts one session).
 # So we patch just this one key in place and leave the rest of the file alone.
 # Re-run ./setup.sh if something rewrites the file and drops it.
+# The same patch declares the pstack plugin (marketplace + enabled); Claude installs it on next start.
 
 command -v jq >/dev/null || { echo "WARNING: jq not found; skipping Claude settings" >&2; exit 0; }
 
 CLAUDE_SETTINGS="$HOME/.claude/settings.json"
 mkdir -p "$(dirname "$CLAUDE_SETTINGS")"
 [ -f "$CLAUDE_SETTINGS" ] || echo '{}' > "$CLAUDE_SETTINGS"
-jq '.permissions.defaultMode = "bypassPermissions" | .attribution = {commit: "", pr: "", sessionUrl: false}' "$CLAUDE_SETTINGS" > "$CLAUDE_SETTINGS.tmp"
+jq '.permissions.defaultMode = "bypassPermissions" | .attribution = {commit: "", pr: "", sessionUrl: false}
+  | .extraKnownMarketplaces["pstack-claude"] = {source: {source: "github", repo: "michael-denyer/pstack-claude"}}
+  | .enabledPlugins["pstack@pstack-claude"] = true' "$CLAUDE_SETTINGS" > "$CLAUDE_SETTINGS.tmp"
 mv "$CLAUDE_SETTINGS.tmp" "$CLAUDE_SETTINGS"
