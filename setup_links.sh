@@ -37,6 +37,11 @@ link_each() {
 is_skill() { [ -f "$1/SKILL.md" ]; }
 is_md()    { [ -f "$1" ] && [[ "$1" == *.md ]]; }
 
+# Per-entry links, not one ~/.claude/skills → ~/.agents/skills symlink: Claude Code
+# writes its claude.ai account-skill sync to ~/.claude/skills/synced/ and the location
+# is not configurable (anthropics/claude-code#101422, closed not-planned). A folder
+# link would leak synced/ and .trash/ into the shared tree, where pi discovers the
+# synced skills too. Keep ~/.claude/skills a real dir so synced/ stays Claude-local.
 link_each "$SRC/skills"   "$HOME/.claude/skills"            is_skill
 link_each "$SRC/commands" "$HOME/.claude/commands"          is_md
 link_each "$SRC/commands" "$HOME/.pi/agent/prompts"         is_md
