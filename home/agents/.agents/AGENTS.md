@@ -31,6 +31,4 @@ Exception: changes touching only `*.md` files go directly on the `main` branch â
 
 ## Subagent
 
-Default sub-agents to `zai/glm-5.3-flash:high` where the harness accepts that model (in pi, effort goes in the model name; its `subagent` tool has no `effort` option). Otherwise use the harness's fastest low-cost model. Override only for a compelling reason or when the user says to. When unsure, use a sub-agent to save context of the main thread.
-
-Prefer foreground subagents (`async: false`); on a non-obvious failure, retry once in the background. Do not switch modes when the user specified one, and do not retry when the failure names a task or input error.
+Prefer delegating to sub-agents to save main-thread context. Do not specify a model. Prefer background over foreground sub-agents; do not switch modes when the user specified one. On a non-obvious failure, retry once; do not retry when the failure names a task or input error.
