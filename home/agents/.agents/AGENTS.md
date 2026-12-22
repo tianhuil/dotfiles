@@ -32,3 +32,7 @@ Exception: changes touching only `*.md` files go directly on the `main` branch â
 ## Subagent
 
 Prefer delegating to sub-agents to save main-thread context. Do not specify a model. Prefer background over foreground sub-agents; do not switch modes when the user specified one. On a non-obvious failure, retry once; do not retry when the failure names a task or input error.
+
+## No AI signatures
+
+Never sign PR bodies, PR comments, or commit messages as AI-written: no "Generated with Claude Code" line, no `Co-Authored-By` trailer, no session link.
